@@ -19,6 +19,10 @@ This repository contains UI and API automation tests built using Playwright with
 * GET `/api/users?page=2`
 * POST `/api/users`
 
+
+**Note:** During execution, Reqres public endpoints returned HTTP 401 (Unauthorized), likely due to recent API access restrictions. API test cases were implemented as per assignment requirements, but execution depends on endpoint availability / authentication policy.
+
+
 ## Tech Stack
 
 * Playwright

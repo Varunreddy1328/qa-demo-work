@@ -1,0 +1,27 @@
+{
+  "name": "covertrace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An executable quality engineering lab for an insurance claims assistant",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/build.mjs && node server/main.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "gate": "node scripts/gate.mjs",
+    "eval:live": "node scripts/evaluate.mjs",
+    "agents": "node mcp/agents.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3",
+    "prettier": "3.8.3",
+    "axe-core": "4.9.1"
+  }
+}

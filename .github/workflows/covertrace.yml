@@ -1,0 +1,39 @@
+name: CoverTrace quality gate
+on:
+  push:
+    paths: ['covertrace/**', '.github/workflows/covertrace.yml']
+  pull_request:
+    paths: ['covertrace/**', '.github/workflows/covertrace.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: covertrace
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: covertrace/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run gate --silent > gate.json
+      - run: npm run build && cmp dist/CoverTrace.html CoverTrace.html
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: covertrace-evidence
+          path: |
+            covertrace/gate.json
+            covertrace/playwright-report/
+            covertrace/test-results/
+          retention-days: 7

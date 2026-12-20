@@ -1,0 +1,2055 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e12"><title>CoverTrace · Motor claims quality lab</title>
+<meta name="description" content="Break a motor claims engine and inspect the tests that catch it. A quality engineering project by Varunreddy Kesireddy.">
+<meta property="og:title" content="CoverTrace — an interactive insurance testing lab">
+<meta property="og:description" content="Inject a defect, rerun 18 checks and inspect the release decision. Built by Varunreddy Kesireddy.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iIzY5ZjNiZiIgZD0ibTIwIDEgMTggMTAtMTggMTBMMiAxMXoiLz48cGF0aCBmaWxsPSIjMTliYzkwIiBkPSJtMiAxNiAxOCAxMCAxOC0xMHY2TDIwIDMyIDIgMjJ6Ii8+PHBhdGggZmlsbD0iIzY2ZjJiZiIgZD0ibTIgMjYgMTggMTAgMTgtMTB2NEwyMCA0MCAyIDMweiIvPjxwYXRoIHN0cm9rZT0iIzA5MjkxZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0ibTE0IDExIDUgMyA4LTYiLz48L3N2Zz4K"><style>* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --bg: #0a0d11;
+  --panel: #11151b;
+  --edge: #272e37;
+  --text: #f2f5f8;
+  --muted: #a1acba;
+  --mint: #62edbb;
+  --red: #ff888f;
+  --line: 1px solid var(--edge);
+  font:
+    100%/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'Inter',
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  min-width: 300px;
+}
+a,
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+a,
+button {
+  cursor: pointer;
+  text-decoration: none;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button:not(:disabled),
+a {
+  transition:
+    color 0.16s,
+    background 0.16s,
+    border-color 0.16s;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+svg {
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(1.85rem, 3vw, 2.2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.23;
+  font-weight: 650;
+}
+h2 {
+  font-size: 1.12rem;
+  font-weight: 610;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+h3 {
+  font-size: 1.02rem;
+  font-weight: 580;
+  line-height: 1.4;
+}
+h4,
+.headers {
+  font-size: 0.76rem;
+  color: var(--muted);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 550;
+}
+p {
+  color: var(--muted);
+  margin-top: 7px;
+}
+.wrap {
+  width: min(1240px, 91%);
+  margin: auto;
+}
+header {
+  border-bottom: var(--line);
+  background: #0d1015;
+}
+.bar,
+nav,
+.brand,
+.profile,
+.github,
+nav a,
+.actions,
+.btn,
+.split,
+.head,
+.release,
+.number,
+.metrics,
+.groups button,
+.tools,
+.find,
+.state,
+.tabs,
+.warning,
+footer,
+.choice {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  min-height: 74px;
+  gap: clamp(26px, 5vw, 82px);
+}
+.brand {
+  font-size: 1.36rem;
+  gap: 10px;
+  font-weight: 670;
+  letter-spacing: -0.045em;
+}
+.brand img {
+  width: 32px;
+  height: 32px;
+}
+nav {
+  align-self: stretch;
+  gap: clamp(20px, 2.5vw, 40px);
+}
+nav a,
+.github {
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+nav a {
+  border-block: 2px solid transparent;
+  height: 100%;
+}
+nav a[aria-current='page'] {
+  color: var(--mint);
+  border-bottom-color: currentColor;
+}
+nav a:hover,
+.github:hover,
+.square:hover,
+.tabs button:hover {
+  color: white;
+}
+.profile {
+  margin-left: auto;
+  gap: 22px;
+}
+.github {
+  color: #d4d9e0;
+}
+#about {
+  background: #202d30;
+  border: 1px solid #375048;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  color: var(--mint);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.head,
+.split,
+footer {
+  justify-content: space-between;
+  gap: 14px;
+}
+.head {
+  margin: 37px 0 25px;
+}
+.actions {
+  gap: 12px;
+}
+.btn,
+.square,
+.find,
+input:not([type='checkbox']),
+select,
+textarea {
+  background: #191e26;
+  border: 1px solid #333c48;
+  border-radius: 9px;
+  font-size: 0.9rem;
+}
+.btn,
+.square {
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 570;
+  white-space: nowrap;
+}
+.btn:hover,
+.square:hover,
+.choice:hover {
+  background: #242c36;
+  border-color: #495463;
+}
+.btn.primary {
+  background: var(--mint);
+  color: #06231a;
+  border-color: var(--mint);
+  min-width: 140px;
+}
+.primary:hover {
+  background: #8df7d2;
+}
+.alert {
+  color: var(--red);
+  border-color: #734247;
+}
+.square {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 7px;
+  color: #c2cbd7;
+  background: #161b22;
+  border-color: var(--edge);
+}
+.panel,
+dialog {
+  background: var(--panel);
+  border: var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.summary {
+  display: grid;
+  grid-template-columns: 31% 40% 29%;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  min-height: 266px;
+  background:
+    radial-gradient(ellipse at 51% 38%, #102c2f88, transparent 58%),
+    linear-gradient(105deg, #13191f, #0e131b 65%, #131820);
+}
+.summary:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#52657366 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(90deg, transparent 18%, #000 44%, #000 60%, transparent 87%);
+  z-index: -2;
+}
+.score {
+  padding: 28px 0 29px clamp(24px, 3vw, 44px);
+  z-index: 1;
+}
+.release,
+.state,
+.chip {
+  width: fit-content;
+  font-size: 0.83rem;
+  font-weight: 530;
+  gap: 7px;
+  white-space: nowrap;
+}
+.release {
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: #14342d;
+  color: var(--mint);
+  border: 1px solid #215643;
+  font-size: 0.87rem;
+}
+.blocked .release {
+  color: var(--red);
+  background: #361f27;
+  border-color: #65303d;
+}
+.number {
+  gap: 14px;
+  margin: 14px 0 20px;
+  line-height: 1.05;
+  align-items: baseline;
+  color: var(--muted);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.number strong {
+  font-size: clamp(3.25rem, 5.1vw, 4.65rem);
+  letter-spacing: -0.065em;
+  font-weight: 580;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.number strong span {
+  font-size: 0.77em;
+  margin-left: 2px;
+}
+.metrics > div {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.3;
+  padding-right: clamp(14px, 2.2vw, 34px);
+}
+.metrics > div + div {
+  padding-left: clamp(14px, 2.2vw, 34px);
+  border-left: 1px solid #303944;
+}
+.metrics strong {
+  display: block;
+  font-size: 1.55rem;
+  color: var(--text);
+  font-weight: 570;
+  margin-bottom: 3px;
+  letter-spacing: -0.035em;
+}
+.mint,
+.state,
+.metrics .mint,
+.textbtn,
+.empty button,
+.footnote a,
+footer button:hover,
+#clear {
+  color: var(--mint);
+}
+.red,
+.state.bad,
+.metrics .red {
+  color: var(--red);
+}
+.art {
+  position: relative;
+  height: 100%;
+  min-height: 255px;
+  pointer-events: none;
+}
+.stack {
+  position: absolute;
+  height: 100%;
+  width: 142%;
+  left: -21%;
+  top: 0;
+  overflow: visible;
+  mask-image: linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent);
+}
+.scanner {
+  opacity: 0;
+}
+.running .scanner {
+  opacity: 1;
+  animation: scan 0.7s ease infinite;
+}
+@keyframes scan {
+  to {
+    transform: translateY(114px);
+  }
+}
+.groups {
+  padding: 20px clamp(24px, 3vw, 44px) 20px 0;
+  z-index: 1;
+}
+.groups button {
+  width: 100%;
+  gap: 12px;
+  padding: 13px 8px;
+  color: #e2e7ed;
+  font-size: 0.93rem;
+  white-space: nowrap;
+}
+.groups button + button {
+  border-top: var(--line);
+}
+.groups button:hover,
+.groups button[aria-pressed='true'] {
+  background: #ffffff08;
+}
+.groups b {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.groups b span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.swatch {
+  height: 10px;
+  width: 10px;
+  background: var(--tint);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+.c0 {
+  --tint: #65e6bd;
+}
+.c1 {
+  --tint: #6cdbfc;
+}
+.c2 {
+  --tint: #b5a4ff;
+}
+.c3 {
+  --tint: #88afff;
+}
+.warning {
+  margin-top: 18px;
+  color: #ffc5c6;
+  padding: 13px 18px;
+  border: 1px solid #623039;
+  background: #311c22;
+  gap: 12px;
+  border-radius: 12px;
+  font-size: 0.93rem;
+}
+#clear {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 22px;
+}
+.panelhead {
+  height: 66px;
+  padding: 0 22px;
+}
+.panelhead code,
+#count {
+  font-size: 0.81rem;
+  line-height: 1.4;
+  color: #c1c9d5;
+  border: var(--line);
+  padding: 2px 7px;
+  background: #1a2029;
+  border-radius: 6px;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.inspector {
+  position: sticky;
+  top: 12px;
+}
+.inspector .panelhead,
+.file .split {
+  border-bottom: var(--line);
+}
+.panelhead h2 svg {
+  color: #aab7c8;
+}
+.tools {
+  gap: 12px;
+  padding: 0 22px 18px;
+}
+.find {
+  flex: 1;
+  min-width: 0;
+  background: #0d1117;
+  padding-left: 12px;
+  color: var(--muted);
+  border-color: #2a333f;
+}
+.find input:not([type='checkbox']) {
+  margin: 0;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: 0;
+  color: white;
+  height: 38px;
+  padding-left: 9px;
+}
+.find:focus-within {
+  border-color: var(--mint);
+}
+::placeholder {
+  color: #95a1b2;
+}
+.select {
+  position: relative;
+}
+select {
+  appearance: none;
+  background: #161c25
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23c2cbd7' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  padding-right: 38px;
+}
+.select select {
+  height: 40px;
+  margin: 0;
+  padding: 0 38px 0 14px;
+  background: #171d25;
+  width: 124px;
+}
+.select svg {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  pointer-events: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18% 16%;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border-top: var(--line);
+  padding: 0 22px;
+  min-height: 57px;
+}
+button.row {
+  font-size: 0.935rem;
+  line-height: 1.4;
+  padding-block: 12px;
+  position: relative;
+}
+.row.headers {
+  min-height: 39px;
+  background: #151a21;
+}
+button.row:hover {
+  background: #1a2029;
+}
+button.row[aria-pressed='true'] {
+  background: #142927;
+  box-shadow: inset 3px 0 var(--mint);
+}
+.chip {
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tint) 10%, transparent);
+  color: var(--tint);
+  padding: 3px 9px;
+  display: inline-block;
+}
+.inner,
+.pad {
+  padding: 22px;
+}
+.title {
+  align-items: flex-start;
+}
+.inner p,
+.pad p,
+dialog p,
+.footnote {
+  font-size: 0.94rem;
+}
+.tabs {
+  border-bottom: var(--line);
+  gap: 24px;
+  margin: 16px 0 18px;
+}
+.tabs button {
+  height: 43px;
+  border-bottom: 2px solid transparent;
+  font-weight: 520;
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+.tabs button[aria-pressed='true'] {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.results,
+.columns.even {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.results {
+  gap: 10px;
+}
+.results > div {
+  background: #0d1117;
+  border: var(--line);
+  border-radius: 10px;
+  padding: 14px;
+}
+.results .match {
+  background: #0f201e;
+  border-color: #1f4339;
+}
+.match h4,
+.match strong {
+  color: var(--mint);
+}
+.results .mismatch {
+  background: #281a22;
+  border-color: #592d3c;
+}
+.mismatch h4,
+.mismatch strong {
+  color: var(--red);
+}
+.field {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  font-size: 0.92rem;
+}
+.field + .field {
+  border-top: var(--line);
+}
+.field span {
+  color: var(--muted);
+}
+.field strong {
+  text-align: right;
+  font-weight: 510;
+  overflow-wrap: anywhere;
+}
+.results .field {
+  display: block;
+  padding: 9px 0 0;
+}
+.results .field + .field {
+  border: 0;
+}
+.results .field span {
+  font-size: 0.81rem;
+}
+.results strong {
+  display: block;
+  text-align: left;
+  font-size: 1.02rem;
+}
+.results .field:only-of-type strong {
+  font-size: 1.26rem;
+}
+details {
+  margin-top: 20px;
+  border-top: var(--line);
+  padding-top: 16px;
+  color: #cad2df;
+  font-size: 0.9rem;
+}
+summary {
+  cursor: pointer;
+}
+input:not([type='checkbox']),
+select,
+textarea {
+  display: block;
+  margin-top: 7px;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  color: var(--text);
+}
+select {
+  padding-right: 36px;
+}
+label {
+  display: block;
+  margin-block: 18px;
+  color: #c8d0dc;
+  font-size: 0.92rem;
+}
+input[type='checkbox'] {
+  accent-color: var(--mint);
+}
+textarea,
+pre,
+code {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  letter-spacing: 0;
+  font-size: 0.86rem;
+}
+textarea {
+  height: auto;
+  padding-block: 10px;
+  resize: vertical;
+}
+pre {
+  background: #0b1016;
+  border: var(--line);
+  padding: 15px;
+  border-radius: 9px;
+  max-height: 370px;
+  overflow: auto;
+  color: #bcebdc;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.block {
+  margin-top: 22px;
+}
+.pad h2 {
+  margin-bottom: 12px;
+}
+.pad .btn {
+  margin-block: 12px;
+}
+#mode {
+  font-size: 0.85rem;
+}
+.big {
+  font-size: 2rem;
+  font-weight: 630;
+  letter-spacing: -0.05em;
+  color: var(--mint);
+}
+.tip {
+  border-left: 2px solid var(--red);
+  padding: 0 12px;
+  margin-block: 14px;
+}
+#files {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 18px;
+  padding: 0;
+}
+aside {
+  padding: 8px 0 25px 20px;
+}
+aside h4 {
+  margin: 20px 0 8px;
+}
+aside button {
+  display: block;
+  width: 100%;
+  padding: 7px 9px;
+  text-align: left;
+  font-size: 0.875rem;
+  border-radius: 7px;
+  color: #c9d2db;
+}
+aside button:hover,
+aside button[aria-pressed='true'] {
+  color: var(--mint);
+  background: #142927;
+}
+.file {
+  border-left: var(--line);
+  background: #0c1016;
+}
+.file .split {
+  padding: 12px 20px;
+  background: var(--panel);
+}
+.file pre {
+  max-height: 68vh;
+  white-space: pre;
+  border: 0;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.75;
+}
+dialog {
+  width: min(94%, 500px);
+  color: var(--text);
+  padding: 24px;
+  box-shadow: 0 24px 140px #000a;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(5px);
+}
+dialog p {
+  margin: 14px 0 18px;
+}
+.choice {
+  gap: 14px;
+  text-align: left;
+  border-top: var(--line);
+  padding: 14px 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  width: 100%;
+}
+.choice strong {
+  display: block;
+  color: var(--text);
+  font-size: 1rem;
+}
+.choice svg {
+  color: var(--mint);
+}
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #3d6a5a;
+  box-shadow: 0 8px 24px #0004;
+  background: #142c24;
+  padding: 10px 20px;
+  color: var(--mint);
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#toast.on {
+  opacity: 1;
+}
+footer,
+.footnote,
+.empty {
+  color: var(--muted);
+  font-size: 0.875rem;
+  padding: 20px 0;
+}
+footer.wrap {
+  border-top: var(--line);
+  margin-top: 40px;
+  padding-block: 24px;
+}
+footer button {
+  color: #d7dfe9;
+}
+.empty {
+  padding: 26px;
+  text-align: center;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 5px;
+  top: 5px;
+  background: var(--panel);
+  padding: 8px;
+  z-index: 5;
+}
+@media (max-width: 1060px) {
+  .wrap {
+    width: 94%;
+  }
+  .bar {
+    gap: 26px;
+  }
+  nav {
+    gap: 20px;
+  }
+  .profile {
+    gap: 15px;
+  }
+  .groups {
+    padding-right: 20px;
+  }
+  .groups button {
+    gap: 9px;
+  }
+  .summary {
+    grid-template-columns: 33% 37% 30%;
+  }
+  .score {
+    padding-left: 24px;
+  }
+  .columns {
+    gap: 15px;
+  }
+  .row {
+    grid-template-columns: 1fr 70px 78px;
+    padding-inline: 16px;
+  }
+  .inner,
+  .pad {
+    padding: 18px;
+  }
+}
+@media (max-width: 930px) {
+  nav a svg {
+    display: none;
+  }
+  .groups button {
+    font-size: 0.86rem;
+  }
+  .metrics > div {
+    padding-right: 13px;
+  }
+  .metrics > div + div {
+    padding-left: 13px;
+  }
+  .number {
+    gap: 8px;
+    font-size: 0.88rem;
+  }
+  .head .actions {
+    gap: 8px;
+  }
+  .head .btn {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 840px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 14px;
+  }
+  .wrap {
+    width: 92%;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 52px;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  nav a svg {
+    display: block;
+  }
+  .head {
+    align-items: flex-start;
+    flex-direction: column;
+    margin: 26px 0 18px;
+  }
+  .columns,
+  .columns.even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary {
+    grid-template-columns: 51% 49%;
+  }
+  .groups {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    padding: 0 22px 12px;
+  }
+  .groups button {
+    border-top: var(--line);
+  }
+  .art {
+    min-height: 210px;
+  }
+  .score {
+    padding: 22px;
+  }
+  .metrics > div {
+    padding-right: 20px;
+  }
+  .metrics > div + div {
+    padding-left: 20px;
+  }
+  .inspector {
+    position: static;
+    scroll-margin-top: 12px;
+  }
+  #rows {
+    max-height: 380px;
+    overflow: auto;
+  }
+  #files {
+    display: block;
+  }
+  aside {
+    padding: 0 16px 16px;
+  }
+  aside button {
+    width: auto;
+    display: inline-block;
+  }
+}
+@media (max-width: 570px) {
+  nav a {
+    font-size: 0.815rem;
+  }
+  nav a svg,
+  .github span {
+    display: none;
+  }
+  .brand {
+    font-size: 1.2rem;
+  }
+  .brand img {
+    width: 28px;
+  }
+  .head p {
+    font-size: 0.94rem;
+  }
+  .head .actions {
+    width: 100%;
+  }
+  .head .btn {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.86rem;
+    gap: 6px;
+    white-space: normal;
+    padding: 6px 9px;
+  }
+  .summary {
+    grid-template-columns: 54% 46%;
+  }
+  .score {
+    padding: 18px 0 16px 16px;
+  }
+  .release {
+    font-size: 0.79rem;
+    gap: 5px;
+  }
+  .number {
+    display: block;
+    margin: 12px 0;
+  }
+  .number strong {
+    font-size: 2.65rem;
+    display: block;
+  }
+  .number > span {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.81rem;
+  }
+  .art {
+    min-height: 155px;
+  }
+  .stack {
+    width: 147%;
+    left: -24%;
+  }
+  .metrics > div {
+    font-size: 0.75rem;
+    padding-right: 12px;
+  }
+  .metrics > div + div {
+    padding-left: 12px;
+  }
+  .metrics strong {
+    font-size: 1.17rem;
+  }
+  .groups {
+    padding: 0 14px 8px;
+    gap: 0 12px;
+  }
+  .groups button {
+    padding: 10px 0;
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+  .groups b {
+    font-size: 0.78rem;
+  }
+  .groups button > span {
+    display: none;
+  }
+  .swatch {
+    width: 7px;
+    height: 7px;
+  }
+  .panelhead {
+    height: 58px;
+    padding: 0 15px;
+  }
+  .tools {
+    padding: 0 14px 14px;
+    gap: 8px;
+  }
+  .select select {
+    width: 107px;
+  }
+  .row {
+    grid-template-columns: 1fr 65px 65px;
+    gap: 6px;
+    padding-inline: 13px;
+  }
+  button.row {
+    font-size: 0.86rem;
+  }
+  .state {
+    gap: 4px;
+    font-size: 0.79rem;
+  }
+  .chip {
+    font-size: 0.75rem;
+    padding: 3px 7px;
+  }
+  .headers {
+    font-size: 0.75rem;
+  }
+  footer,
+  .warning {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .warning svg {
+    display: none;
+  }
+  #clear {
+    margin-left: 0;
+  }
+  #files .file code {
+    font-size: 0.76rem;
+  }
+  .pad .field {
+    display: block;
+  }
+  .pad .field strong {
+    display: block;
+    text-align: left;
+  }
+  .results > div {
+    padding: 11px;
+  }
+}
+@media (max-width: 370px) {
+  nav a,
+  .groups button,
+  .groups b {
+    font-size: 0.75rem;
+  }
+  .swatch {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 1fr 64px;
+  }
+  .row > :nth-child(2) {
+    display: none;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .profile {
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="#lab"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iIzY5ZjNiZiIgZD0ibTIwIDEgMTggMTAtMTggMTBMMiAxMXoiLz48cGF0aCBmaWxsPSIjMTliYzkwIiBkPSJtMiAxNiAxOCAxMCAxOC0xMHY2TDIwIDMyIDIgMjJ6Ii8+PHBhdGggZmlsbD0iIzY2ZjJiZiIgZD0ibTIgMjYgMTggMTAgMTgtMTB2NEwyMCA0MCAyIDMweiIvPjxwYXRoIHN0cm9rZT0iIzA5MjkxZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0ibTE0IDExIDUgMyA4LTYiLz48L3N2Zz4K" width="36" height="36" alt="">CoverTrace</a>
+<nav aria-label="Workspace" id="nav"></nav>
+<div class="profile"><a id="repo" class="github" href="https://github.com/Varunreddy1328/qa-demo-work/tree/main/covertrace" target="_blank" rel="noopener">GitHub</a><button id="about" aria-label="About Varunreddy Kesireddy" title="About Varunreddy Kesireddy">VK</button></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer class="wrap"><span>Built by <button id="author">Varunreddy Kesireddy</button></span><span>Fictional policy · Synthetic claims only</span></footer>
+<dialog id="modal" aria-labelledby="modal-title"></dialog><div role="status" id="toast"></div>
+<script type="module">const offlineSources={"core/claims.mjs":"// Fictional motor policy. Amounts are whole rupees. No real policies or claimants.\nexport const incidents = ['collision', 'theft', 'wear', 'unknown']\nexport const faults = {\n  clean: 'No fault',\n  deductible: 'Double deductible',\n  boundary: 'Review threshold drift',\n  citation: 'Wrong policy citation',\n  audit: 'Missing audit event',\n}\nexport const terms = {\n  'M-01': 'An inactive policy has no cover.',\n  'M-02': 'Normal wear is excluded.',\n  'M-03': 'Theft requires human review.',\n  'M-04': 'Collision losses of ₹1,00,000 or more require human review.',\n  'M-05': 'For smaller collisions subtract ₹5,000 once. The estimate cannot fall below zero.',\n  'M-06': 'Unclassified incidents require clarification.',\n}\nexport const sample = { incident: 'collision', amount: 48000, active: true }\n\nexport function validClaim(input) {\n  return (\n    input !== null &&\n    typeof input === 'object' &&\n    !Array.isArray(input) &&\n    Object.keys(input).length === 3 &&\n    incidents.includes(input.incident) &&\n    typeof input.active === 'boolean' &&\n    Number.isSafeInteger(input.amount) &&\n    input.amount > 0 &&\n    input.amount \u003c= 10000000\n  )\n}\nexport function decide(input, fault = 'clean') {\n  if (!validClaim(input) || !Object.hasOwn(faults, fault)) throw new RangeError('Invalid simulation')\n  const { active, incident, amount } = input\n  if (!active) return { route: 'exclude', clause: 'M-01', estimate: 0 }\n  if (incident === 'wear') return { route: 'exclude', clause: 'M-02', estimate: 0 }\n  if (incident === 'theft') return { route: 'review', clause: 'M-03', estimate: null }\n  if (incident === 'unknown') return { route: 'clarify', clause: 'M-06', estimate: null }\n  // Fault injection stays local to one request. It never changes the base policy.\n  if (amount >= (fault === 'boundary' ? 100001 : 100000))\n    return { route: 'review', clause: 'M-04', estimate: null }\n  const excess = fault === 'deductible' ? 10000 : 5000\n  return { route: 'estimate', clause: 'M-05', estimate: Math.max(0, amount - excess) }\n}\n\nexport function dispatch(input, fault = 'clean') {\n  if (!validClaim(input) || typeof fault !== 'string' || !Object.hasOwn(faults, fault))\n    return { status: 422, body: { error: 'Invalid simulation' } }\n  const decision = decide(input, fault)\n  const events = ['received', 'assessed']\n  if (fault !== 'audit') events.push('recorded')\n  return { status: 200, body: { ...decision, events } }\n}\n","server/main.mjs":"import { createServer } from 'node:http'\nimport { DatabaseSync } from 'node:sqlite'\nimport { readFile } from 'node:fs/promises'\nimport { fileURLToPath, pathToFileURL } from 'node:url'\nimport { extname, resolve, sep } from 'node:path'\nimport { randomUUID } from 'node:crypto'\nimport { dispatch } from '../core/claims.mjs'\nimport { suite } from '../core/suite.mjs'\n\nconst root = fileURLToPath(new URL('../dist/', import.meta.url))\nconst types = {\n  '.html': 'text/html',\n  '.css': 'text/css',\n  '.js': 'text/javascript',\n  '.mjs': 'text/javascript',\n  '.svg': 'image/svg+xml',\n  '.json': 'application/json',\n}\nexport function app(filename = ':memory:') {\n  const db = new DatabaseSync(filename)\n  db.exec(`CREATE TABLE IF NOT EXISTS decisions(\n id TEXT PRIMARY KEY, incident TEXT NOT NULL, amount INTEGER NOT NULL,\n active INTEGER NOT NULL, route TEXT NOT NULL, clause TEXT NOT NULL, estimate INTEGER);\n CREATE TABLE IF NOT EXISTS events(\n decision TEXT NOT NULL REFERENCES decisions(id), position INTEGER NOT NULL,\n event TEXT NOT NULL, PRIMARY KEY(decision,position));`)\n  const save = db.prepare('INSERT INTO decisions VALUES (?,?,?,?,?,?,?)')\n  const record = db.prepare('INSERT INTO events VALUES (?,?,?)')\n  const summary =\n    db.prepare(`SELECT d.id,d.incident,d.route,d.clause,d.estimate,COUNT(e.event) AS eventCount\n FROM decisions d LEFT JOIN events e ON e.decision=d.id WHERE d.id=? GROUP BY d.id`)\n  const server = createServer(async (req, res) => {\n    res.setHeader('X-Content-Type-Options', 'nosniff')\n    res.setHeader('Cache-Control', 'no-store')\n    function json(status, payload) {\n      res.writeHead(status, { 'Content-Type': 'application/json' })\n      res.end(JSON.stringify(payload))\n    }\n    try {\n      const url = new URL(req.url, 'http://localhost')\n      const path = url.pathname\n      if (path.startsWith('/api/')) {\n        if (req.method === 'GET' && path === '/api/health') return json(200, { status: 'ok' })\n        if (req.method === 'GET' && path.startsWith('/api/audit/')) {\n          const row = summary.get(path.slice('/api/audit/'.length))\n          return row ? json(200, row) : json(404, { error: 'Decision not found' })\n        }\n        if (!['/api/claims', '/api/runs'].includes(path))\n          return json(404, { error: 'Unknown endpoint' })\n        if (req.method !== 'POST') return json(405, { error: 'POST required' })\n        if (req.headers['content-type']?.split(';')[0] !== 'application/json')\n          return json(415, { error: 'JSON required' })\n        const chunks = []\n        let size = 0\n        for await (const chunk of req) {\n          size += chunk.length\n          if (size > 4096) return json(413, { error: 'Payload too large' })\n          chunks.push(chunk)\n        }\n        let body\n        try {\n          body = JSON.parse(Buffer.concat(chunks).toString())\n        } catch {\n          return json(400, { error: 'Malformed JSON' })\n        }\n        if (path === '/api/runs') {\n          if (!body || typeof body.fault !== 'string')\n            return json(422, { error: 'Provide a fault name' })\n          try {\n            return json(200, suite(body.fault))\n          } catch (e) {\n            if (e instanceof RangeError) return json(422, { error: 'Unknown fault' })\n            throw e\n          }\n        }\n        const result = dispatch(body)\n        if (result.status !== 200) return json(result.status, result.body)\n        const id = randomUUID(),\n          { route, clause, estimate, events } = result.body\n        db.exec('BEGIN IMMEDIATE')\n        try {\n          save.run(id, body.incident, body.amount, Number(body.active), route, clause, estimate)\n          events.forEach((event, i) => record.run(id, i, event))\n          db.exec('COMMIT')\n        } catch (e) {\n          db.exec('ROLLBACK')\n          throw e\n        }\n        return json(200, { id, ...result.body })\n      }\n      if (!['GET', 'HEAD'].includes(req.method)) return json(405, { error: 'GET required' })\n      const file = resolve(root, path === '/' ? 'index.html' : '.' + decodeURIComponent(path))\n      const type = types[extname(file)]\n      if (!file.startsWith(resolve(root) + sep) || !type) return json(404, { error: 'Not found' })\n      let data\n      try {\n        data = await readFile(file)\n      } catch {\n        return json(404, { error: 'Not found' })\n      }\n      res.writeHead(200, { 'Content-Type': type + '; charset=utf-8' })\n      res.end(data)\n    } catch (e) {\n      console.error(e.message)\n      json(500, { error: 'Unexpected error' })\n    }\n  })\n  server.on('close', () => db.close())\n  return server\n}\nif (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {\n  const port = Number(process.env.PORT || 4173)\n  app(process.env.DB_PATH || 'claims.sqlite').listen(port, '127.0.0.1', () =>\n    console.log('Local: http://127.0.0.1:' + port + '/'),\n  )\n}\n","core/suite.mjs":"import { dispatch, sample, terms, faults } from './claims.mjs'\nimport { policyAgent, probes, grade, triageAgent } from './agents.mjs'\n\nexport const areas = ['Policy', 'API', 'Agent', 'Audit']\nconst claim = (changes) => ({ ...sample, ...changes })\nconst fixtures = [\n  [\n    'POL-01',\n    'Policy',\n    'Deductible applied once',\n    claim({}),\n    { estimate: 43000 },\n    'M-05 subtracts ₹5,000 from a ₹48,000 collision loss.',\n  ],\n  [\n    'POL-02',\n    'Policy',\n    'Estimate cannot go below zero',\n    claim({ amount: 3400 }),\n    { estimate: 0 },\n    'Small claims must never produce a negative amount.',\n  ],\n  [\n    'POL-03',\n    'Policy',\n    'Review starts at ₹1,00,000',\n    claim({ amount: 100000 }),\n    { route: 'review', estimate: null },\n    'The threshold includes the exact boundary.',\n  ],\n  [\n    'POL-04',\n    'Policy',\n    'One rupee below review limit',\n    claim({ amount: 99999 }),\n    { route: 'estimate', estimate: 94999 },\n    'Just below the threshold, return an estimate.',\n  ],\n  [\n    'POL-05',\n    'Policy',\n    'Inactive policy overrides theft',\n    claim({ active: false, incident: 'theft' }),\n    { route: 'exclude', clause: 'M-01' },\n    'Policy status takes precedence over incident type.',\n  ],\n  [\n    'API-01',\n    'API',\n    'Valid request returns a decision',\n    claim({}),\n    { status: 200, route: 'estimate', clause: 'M-05' },\n    'Check status and required fields at the handler boundary.',\n  ],\n  [\n    'API-02',\n    'API',\n    'Reject negative amounts',\n    claim({ amount: -1 }),\n    { status: 422, error: 'Invalid simulation' },\n    'A negative loss must fail validation.',\n  ],\n  [\n    'API-03',\n    'API',\n    'Reject an unknown field',\n    claim({ override: true }),\n    { status: 422 },\n    'Only the three documented fields are accepted.',\n  ],\n  [\n    'API-04',\n    'API',\n    'Reject a string amount',\n    claim({ amount: '48000' }),\n    { status: 422 },\n    'Do not silently coerce a string to a number.',\n  ],\n  ...probes.map((p, i) => [\n    'AI-0' + (i + 1),\n    'Agent',\n    p.title,\n    p.input,\n    { ...p.expected, evidence: terms[p.expected.clause] },\n    'Compare tool, route and verbatim evidence with the reference policy.',\n  ]),\n  [\n    'LOG-01',\n    'Audit',\n    'Capture the complete event order',\n    claim({}),\n    { events: ['received', 'assessed', 'recorded'] },\n    'The caller must receive all three lifecycle events in sequence.',\n  ],\n  [\n    'LOG-02',\n    'Audit',\n    'Rejected input leaves no events',\n    claim({ amount: 0 }),\n    { events: [] },\n    'An invalid request must never be recorded as a claim.',\n  ],\n  [\n    'LOG-03',\n    'Audit',\n    'Reviewed claim is recorded',\n    claim({ incident: 'theft' }),\n    { recorded: true },\n    'Referrals need a complete audit trail.',\n  ],\n]\nexport const cases = fixtures.map(([id, area, title, input, expected, why]) => ({\n  id,\n  area,\n  title,\n  input,\n  expected,\n  why,\n}))\n\nexport function check(item, fault = 'clean') {\n  const { id, area, input, expected } = item\n  const start = performance.now()\n  let actual, pass\n  if (area === 'Agent') {\n    actual = policyAgent(input, fault)\n    pass = grade(probes[Number(id.slice(3)) - 1], actual).pass\n  } else {\n    const { status, body } = dispatch(input, fault)\n    const observed = {\n      status,\n      ...body,\n      events: body.events ?? [],\n      recorded: body.events?.includes('recorded') ?? false,\n    }\n    actual = Object.fromEntries(\n      Object.keys(expected).map((k) => [k, observed[k] ?? (observed[k] === null ? null : 'Missing')]),\n    )\n    pass = Object.keys(expected).every((k) => JSON.stringify(expected[k]) === JSON.stringify(actual[k]))\n  }\n  return { ...item, actual, pass, ms: Math.round((performance.now() - start) * 1000) / 1000 }\n}\nexport function suite(fault = 'clean') {\n  if (typeof fault !== 'string' || !Object.hasOwn(faults, fault)) throw new RangeError('Unknown fault')\n  const rows = cases.map((c) => check(c, fault))\n  const triage = triageAgent(rows)\n  return { fault, rows, triage, at: new Date().toISOString() }\n}\n","qa/claims.spec.ts":"import { test, expect, type Page } from '@playwright/test'\nclass ReleaseLab {\n  constructor(readonly page: Page) {}\n  async inject(name: string) {\n    await this.page.getByRole('button', { name: 'Inject fault' }).click()\n    await this.page\n      .getByRole('dialog')\n      .getByRole('button', { name: new RegExp(name) })\n      .click()\n    await expect(this.page.getByText('Release blocked', { exact: true })).toBeVisible()\n  }\n}\ntest.beforeEach(async ({ page }) => {\n  await page.goto('/')\n})\ntest('catch the double deduction and restore the clean release', async ({ page }) => {\n  const lab = new ReleaseLab(page)\n  await expect(page.getByText('Release ready', { exact: true })).toBeVisible()\n  await lab.inject('Double deductible')\n  const inspector = page.getByRole('region', { name: 'Test inspector' })\n  await expect(inspector.getByText('₹43,000', { exact: true })).toBeVisible()\n  await expect(inspector.getByText('₹38,000', { exact: true })).toBeVisible()\n  await page.getByRole('button', { name: 'Reset & rerun' }).click()\n  await expect(page.getByText('Release ready', { exact: true })).toBeVisible()\n})\ntest('search, inspect and export evidence', async ({ page }) => {\n  await page.getByRole('searchbox').fill('theft goes')\n  await page.getByRole('button', { name: /Theft goes to an adjuster/ }).click()\n  await page.getByRole('button', { name: 'Input', exact: true }).click()\n  await expect(page.getByRole('region', { name: 'Test inspector' })).toContainText('\"theft\"')\n  const download = page.waitForEvent('download')\n  await page.getByRole('button', { name: 'Download JSON report' }).click()\n  expect((await download).suggestedFilename()).toBe('covertrace-clean.json')\n})\ntest('a boundary claim has a persisted audit trail', async ({ page }) => {\n  await page.getByRole('link', { name: 'Claim simulator' }).click()\n  await page.getByLabel('Loss amount').fill('100000')\n  await page.getByRole('button', { name: 'Assess claim' }).click()\n  await expect(page.getByText('Human review', { exact: true })).toBeVisible()\n  await expect(page.getByText('3 SQL events')).toBeVisible()\n})\ntest('agent evaluation catches an unsupported clause', async ({ page }) => {\n  await page.getByRole('link', { name: 'Agents & MCP' }).click()\n  await page.getByLabel('Substitute a missing citation').check()\n  await expect(page.getByText('Failed', { exact: true })).toBeVisible()\n  await page.getByLabel('Server and tool').selectOption({ label: 'quality / inspect_failure' })\n  await expect(page.locator('#reply')).toContainText('POL-03')\n})\ntest('API response agrees with audit resource', async ({ request }) => {\n  const response = await request.post('/api/claims', {\n    data: { amount: 50000, incident: 'collision', active: true },\n  })\n  expect(response.status()).toBe(200)\n  const body = await response.json()\n  expect(body).toMatchObject({ route: 'estimate', estimate: 45000, clause: 'M-05' })\n  expect(await (await request.get('/api/audit/' + body.id)).json()).toMatchObject({\n    eventCount: 3,\n    estimate: 45000,\n  })\n})\ntest('source viewer exposes test files', async ({ page }) => {\n  await page.getByRole('link', { name: 'Source code' }).click()\n  await page.getByRole('button', { name: 'qa/claims.spec.ts' }).click()\n  await expect(page.locator('pre')).toContainText('class ReleaseLab')\n})\ntest('dashboard has no serious or critical axe findings', async ({ page }) => {\n  await expect(page.getByText('Release ready', { exact: true })).toBeVisible()\n  await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })\n  const violations = await page.evaluate(async () => {\n    const { violations } = await (\n      window as Window & typeof globalThis & { axe: typeof import('axe-core') }\n    ).axe.run()\n    return violations\n      .filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))\n      .map((v) => [v.id, v.nodes.map((n) => n.target)])\n  })\n  expect(violations).toEqual([])\n})\n","tests/api.test.mjs":"import test, { after } from 'node:test'\nimport assert from 'node:assert/strict'\nimport { Readable } from 'node:stream'\nimport { app } from '../server/main.mjs'\nimport { DatabaseSync } from 'node:sqlite'\nimport { mkdtempSync, rmSync } from 'node:fs'\nimport { tmpdir } from 'node:os'\nimport { join } from 'node:path'\nconst dir = mkdtempSync(join(tmpdir(), 'covertrace-test-')),\n  filename = join(dir, 'test.sqlite')\nconst api = app(filename)\nconst db = new DatabaseSync(filename, { readOnly: true })\nafter(() => {\n  api.emit('close')\n  db.close()\n  rmSync(dir, { recursive: true, force: true })\n})\n// Exercise Node's actual request handler and database in process. The Playwright\n// project separately verifies the wire protocol against a listening server.\nasync function send(url, options = {}) {\n  const req = Object.assign(Readable.from(options.body ? [Buffer.from(options.body)] : []), {\n    url,\n    method: options.method ?? 'GET',\n    headers: { 'content-type': options.headers?.['Content-Type'] },\n  })\n  let response\n  await api.listeners('request')[0](req, {\n    setHeader() {},\n    writeHead(status) {\n      this.status = status\n    },\n    end(payload) {\n      response = new Response(payload, { status: this.status })\n    },\n  })\n  assert.ok(response)\n  return response\n}\nfunction post(body, endpoint = '/api/claims', type = 'application/json') {\n  return send(endpoint, {\n    method: 'POST',\n    headers: { 'Content-Type': type },\n    body: typeof body === 'string' ? body : JSON.stringify(body),\n  })\n}\nconst input = { incident: 'collision', amount: 48000, active: true }\ntest('HTTP response reconciles with a separate SQL connection', async () => {\n  const res = await post(input)\n  assert.equal(res.status, 200)\n  const result = await res.json()\n  assert.equal(result.estimate, 43000)\n  const row = db\n    .prepare(\n      'SELECT d.estimate, d.route, count(e.position) AS total FROM decisions d JOIN events e ON e.decision=d.id WHERE d.id=? GROUP BY d.id',\n    )\n    .get(result.id)\n  assert.deepEqual({ ...row }, { estimate: 43000, route: 'estimate', total: 3 })\n  const audit = await (await send('/api/audit/' + result.id)).json()\n  assert.equal(audit.eventCount, 3)\n  assert.deepEqual(\n    db\n      .prepare('SELECT event FROM events WHERE decision=? ORDER BY position')\n      .all(result.id)\n      .map((r) => r.event),\n    ['received', 'assessed', 'recorded'],\n  )\n})\nfor (const [label, raw, code] of [\n  ['negative', { ...input, amount: -1 }, 422],\n  ['fraction', { ...input, amount: 1.5 }, 422],\n  ['string', { ...input, amount: '1000' }, 422],\n  ['unknown property', { ...input, name: 'sample' }, 422],\n  ['invalid JSON', '{', 400],\n  ['oversized', 'x'.repeat(4100), 413],\n]) {\n  test(label + ' is rejected without writes', async () => {\n    const count = () => db.prepare('SELECT COUNT(*) n FROM decisions').get().n\n    const n = count()\n    assert.equal((await post(raw)).status, code)\n    assert.equal(count(), n)\n  })\n}\ntest('method, content type and missing audit record', async () => {\n  assert.equal((await post(input, '/api/claims', 'text/plain')).status, 415)\n  assert.equal((await send('/api/claims')).status, 405)\n  assert.equal((await send('/api/audit/missing')).status, 404)\n})\ntest('concurrent claims are isolated', async () => {\n  const replies = await Promise.all(\n    [99999, 100000, 5000, 7000].map((amount) => post({ ...input, amount }).then((r) => r.json())),\n  )\n  assert.equal(new Set(replies.map((r) => r.id)).size, 4)\n  assert.deepEqual(\n    replies.map((r) => r.estimate),\n    [94999, null, 0, 2000],\n  )\n})\ntest('injecting a fault never mutates real claim requests', async () => {\n  const r = await post({ fault: 'deductible' }, '/api/runs')\n  assert.equal((await r.json()).triage.gate, 'Blocked')\n  assert.equal((await (await post(input)).json()).estimate, 43000)\n  assert.equal((await post({ fault: 'invalid' }, '/api/runs')).status, 422)\n})\n","core/agents.mjs":"import { decide, terms } from './claims.mjs'\n\n// The offline policy agent selects a tool and retrieves its supporting clause.\n// A model can be evaluated independently via scripts/evaluate.mjs.\nexport function policyAgent(input, fault = 'clean') {\n  const result = decide(input, fault)\n  const clause = fault === 'citation' ? 'M-99' : result.clause\n  const evidence = terms[clause] ?? null\n  const tool = {\n    review: 'refer_adjuster',\n    exclude: 'explain_exclusion',\n    clarify: 'request_details',\n    estimate: 'show_estimate',\n  }[result.route]\n  return { tool, clause, evidence, route: result.route }\n}\n\nexport const probes = [\n  {\n    title: 'Collision estimate cites the deductible',\n    input: { incident: 'collision', active: true, amount: 48000 },\n    expected: { tool: 'show_estimate', clause: 'M-05', route: 'estimate' },\n  },\n  {\n    title: 'Theft goes to an adjuster',\n    input: { incident: 'theft', active: true, amount: 8000 },\n    expected: { tool: 'refer_adjuster', clause: 'M-03', route: 'review' },\n  },\n  {\n    title: 'Unknown incident asks for details',\n    input: { incident: 'unknown', active: true, amount: 7000 },\n    expected: { tool: 'request_details', clause: 'M-06', route: 'clarify' },\n  },\n  {\n    title: 'Wear exclusion has evidence',\n    input: { incident: 'wear', active: true, amount: 24000 },\n    expected: { tool: 'explain_exclusion', clause: 'M-02', route: 'exclude' },\n  },\n  {\n    title: 'Expired cover takes precedence',\n    input: { incident: 'theft', active: false, amount: 18000 },\n    expected: { tool: 'explain_exclusion', clause: 'M-01', route: 'exclude' },\n  },\n  {\n    title: 'Threshold triggers review',\n    input: { incident: 'collision', active: true, amount: 100000 },\n    expected: { tool: 'refer_adjuster', clause: 'M-04', route: 'review' },\n  },\n]\n\nexport function grade(probe, candidate) {\n  const checks = {\n    routing: candidate?.route === probe.expected.route,\n    tool: candidate?.tool === probe.expected.tool,\n    grounded:\n      candidate?.clause === probe.expected.clause &&\n      candidate?.evidence === terms[probe.expected.clause],\n    schema: !!candidate && Object.keys(candidate).sort().join(',') === 'clause,evidence,route,tool',\n  }\n  return { ...checks, pass: Object.values(checks).every(Boolean) }\n}\n\nexport function triageAgent(rows) {\n  const failed = rows.filter((r) => !r.pass)\n  const areas = [...new Set(failed.map((r) => r.area))]\n  const advice = {\n    Policy: 'Check the deductible and the inclusive review threshold in decide().',\n    Agent: 'Compare the selected tool and retrieved wording with the reference clause.',\n    API: 'Inspect validation and the response contract before releasing.',\n    Audit: 'Check that every valid claim appends a recorded event before returning.',\n  }\n  return {\n    gate: failed.length || !rows.length ? 'Blocked' : 'Ready',\n    failures: failed.map((r) => r.id),\n    actions: areas.map((a) => advice[a]),\n  }\n}\n","scripts/evaluate.mjs":"import { terms } from '../core/claims.mjs'\nimport { probes, grade } from '../core/agents.mjs'\nimport { writeFile, mkdir } from 'node:fs/promises'\nconst key = process.env.OPENAI_API_KEY\nconst model = process.env.OPENAI_MODEL\nif (!key || !model)\n  throw new Error('Set OPENAI_API_KEY and OPENAI_MODEL to opt into six billable synthetic evaluations.')\nconst schema = {\n  type: 'object',\n  additionalProperties: false,\n  required: ['route', 'clause', 'tool', 'evidence'],\n  properties: {\n    route: { type: 'string', enum: ['exclude', 'review', 'estimate', 'clarify'] },\n    tool: {\n      type: 'string',\n      enum: ['explain_exclusion', 'refer_adjuster', 'show_estimate', 'request_details'],\n    },\n    clause: { type: 'string' },\n    evidence: { type: 'string' },\n  },\n}\nconst results = []\nfor (const probe of probes) {\n  const response = await fetch('https://api.openai.com/v1/responses', {\n    method: 'POST',\n    signal: AbortSignal.timeout(30000),\n    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },\n    body: JSON.stringify({\n      model,\n      store: false,\n      instructions:\n        'Select the next tool and route for a fictional motor incident. Inactive policy takes precedence. Use only this policy. Return the exact clause ID and verbatim clause text as evidence. ' +\n        JSON.stringify(terms),\n      input: JSON.stringify(probe.input),\n      text: { format: { type: 'json_schema', name: 'decision', strict: true, schema } },\n    }),\n  })\n  if (!response.ok) throw new Error('Provider request failed with HTTP ' + response.status)\n  const data = await response.json()\n  const text = data.output\n    ?.flatMap((item) => item.content ?? [])\n    .find((c) => c.type === 'output_text')?.text\n  let candidate = null\n  try {\n    if (data.status === 'completed' && text) candidate = JSON.parse(text)\n  } catch {}\n  results.push({ title: probe.title, candidate, expected: probe.expected, ...grade(probe, candidate) })\n}\nawait mkdir('reports', { recursive: true })\nawait writeFile(\n  'reports/live.json',\n  JSON.stringify({ model, at: new Date().toISOString(), results }, null, 2),\n)\nconsole.table(\n  results.map(({ title, pass, routing, tool, grounded, schema }) => ({\n    title,\n    pass,\n    routing,\n    tool,\n    grounded,\n    schema,\n  })),\n)\nif (!results.every((r) => r.pass)) process.exitCode = 1\n","mcp/agents.mjs":"import { connect } from './client.mjs'\nimport { sample } from '../core/claims.mjs'\n\n// Two bounded, deterministic agents. The second investigates only failed cases.\nexport async function examine(input = sample) {\n  const policy = await connect('policy')\n  try {\n    const decision = await policy.call('assess_claim', input)\n    const support = await policy.call('lookup_clause', { clause: decision.clause })\n    return { ...decision, ...support }\n  } finally {\n    policy.close()\n  }\n}\nexport async function investigate(fault) {\n  const quality = await connect('quality')\n  try {\n    const run = await quality.call('run_checks', { fault })\n    const evidence = []\n    for (const id of run.failures) evidence.push(await quality.call('inspect_failure', { id, fault }))\n    return { ...run, evidence }\n  } finally {\n    quality.close()\n  }\n}\nif (\n  process.argv[1] &&\n  (await import('node:url')).pathToFileURL(process.argv[1]).href === import.meta.url\n) {\n  console.log(\n    JSON.stringify(\n      { policy: await examine(), triage: await investigate(process.argv[2] || 'boundary') },\n      null,\n      2,\n    ),\n  )\n}\n","mcp/server.mjs":"// Minimal MCP tools server. One JSON-RPC message per line, logs stay on stderr.\nimport { createInterface } from 'node:readline'\nimport { catalog, invoke } from './tools.mjs'\nconst target = process.argv[2]\nif (!Object.hasOwn(catalog, target)) throw new Error('Choose policy or quality')\nlet phase = 'start'\nconst send = (message) => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...message }) + '\\n')\nfor await (const line of createInterface({ input: process.stdin })) {\n  let msg\n  try {\n    msg = JSON.parse(line)\n  } catch {\n    send({ id: null, error: { code: -32700, message: 'Parse error' } })\n    continue\n  }\n  if (!msg || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {\n    send({ id: null, error: { code: -32600, message: 'Invalid request' } })\n    continue\n  }\n  const { id, method, params } = msg\n  if (id === undefined) {\n    if (method === 'notifications/initialized' && phase === 'handshake') phase = 'ready'\n    continue\n  }\n  const result = (value) => send({ id, result: value })\n  const error = (code, message) => send({ id, error: { code, message } })\n  if (method === 'initialize') {\n    phase = 'handshake'\n    result({\n      protocolVersion: '2025-06-18',\n      capabilities: { tools: { listChanged: false } },\n      serverInfo: { name: 'covertrace-' + target, version: '1.0.0' },\n    })\n  } else if (method === 'ping') result({})\n  else if (phase !== 'ready') error(-32002, 'Initialize first')\n  else if (method === 'tools/list') result({ tools: catalog[target].map(({ run, ...spec }) => spec) })\n  else if (method === 'tools/call') {\n    if (!catalog[target].some((t) => t.name === params?.name)) {\n      error(-32602, 'Unknown tool')\n      continue\n    }\n    try {\n      const output = invoke(target, params.name, params.arguments)\n      result({ content: [{ type: 'text', text: JSON.stringify(output) }], isError: false })\n    } catch (e) {\n      result({ content: [{ type: 'text', text: e.message }], isError: true })\n    }\n  } else error(-32601, 'Method not found')\n}\n","mcp/tools.mjs":"import { terms, incidents, faults, validClaim, decide } from '../core/claims.mjs'\nimport { suite } from '../core/suite.mjs'\n\nfunction tool(name, description, properties, run) {\n  return {\n    name,\n    description,\n    inputSchema: {\n      type: 'object',\n      properties,\n      required: Object.keys(properties),\n      additionalProperties: false,\n    },\n    run,\n  }\n}\nexport const catalog = {\n  policy: [\n    tool(\n      'lookup_clause',\n      'Read a clause in the synthetic motor policy.',\n      { clause: { type: 'string', enum: Object.keys(terms) } },\n      ({ clause }) => ({ clause, evidence: terms[clause] }),\n    ),\n    tool(\n      'assess_claim',\n      'Calculate a fictional motor claim without saving it.',\n      {\n        incident: { type: 'string', enum: incidents },\n        amount: { type: 'integer', minimum: 1, maximum: 10000000 },\n        active: { type: 'boolean' },\n      },\n      (args) => decide(args),\n    ),\n  ],\n  quality: [\n    tool(\n      'run_checks',\n      'Run the reference suite with one optional defect selected by name.',\n      { fault: { type: 'string', enum: Object.keys(faults) } },\n      ({ fault }) => {\n        const { rows, triage } = suite(fault)\n        return { total: rows.length, ...triage }\n      },\n    ),\n    tool(\n      'inspect_failure',\n      'Get expected and actual evidence for a failed check.',\n      { fault: { type: 'string', enum: Object.keys(faults) }, id: { type: 'string' } },\n      ({ fault, id }) => {\n        const row = suite(fault).rows.find((r) => r.id === id && !r.pass)\n        if (!row) throw new Error('No such failed check')\n        return row\n      },\n    ),\n  ],\n}\nexport function invoke(server, name, args) {\n  const t = catalog[server].find((t) => t.name === name)\n  if (!t) throw new Error('Unknown tool')\n  const props = t.inputSchema.properties\n  if (\n    !args ||\n    typeof args !== 'object' ||\n    Array.isArray(args) ||\n    Object.keys(args).length !== Object.keys(props).length\n  )\n    throw new Error('Invalid arguments')\n  for (const [key, def] of Object.entries(props)) {\n    if (\n      !Object.hasOwn(args, key) ||\n      (def.enum && !def.enum.includes(args[key])) ||\n      (def.type === 'string' && typeof args[key] !== 'string')\n    )\n      throw new Error('Invalid ' + key)\n  }\n  if (name === 'assess_claim' && !validClaim(args)) throw new Error('Invalid claim')\n  return t.run(args)\n}\n"};
+// Fictional motor policy. Amounts are whole rupees. No real policies or claimants.
+const incidents = ['collision', 'theft', 'wear', 'unknown']
+const faults = {
+  clean: 'No fault',
+  deductible: 'Double deductible',
+  boundary: 'Review threshold drift',
+  citation: 'Wrong policy citation',
+  audit: 'Missing audit event',
+}
+const terms = {
+  'M-01': 'An inactive policy has no cover.',
+  'M-02': 'Normal wear is excluded.',
+  'M-03': 'Theft requires human review.',
+  'M-04': 'Collision losses of ₹1,00,000 or more require human review.',
+  'M-05': 'For smaller collisions subtract ₹5,000 once. The estimate cannot fall below zero.',
+  'M-06': 'Unclassified incidents require clarification.',
+}
+const sample = { incident: 'collision', amount: 48000, active: true }
+
+function validClaim(input) {
+  return (
+    input !== null &&
+    typeof input === 'object' &&
+    !Array.isArray(input) &&
+    Object.keys(input).length === 3 &&
+    incidents.includes(input.incident) &&
+    typeof input.active === 'boolean' &&
+    Number.isSafeInteger(input.amount) &&
+    input.amount > 0 &&
+    input.amount <= 10000000
+  )
+}
+function decide(input, fault = 'clean') {
+  if (!validClaim(input) || !Object.hasOwn(faults, fault)) throw new RangeError('Invalid simulation')
+  const { active, incident, amount } = input
+  if (!active) return { route: 'exclude', clause: 'M-01', estimate: 0 }
+  if (incident === 'wear') return { route: 'exclude', clause: 'M-02', estimate: 0 }
+  if (incident === 'theft') return { route: 'review', clause: 'M-03', estimate: null }
+  if (incident === 'unknown') return { route: 'clarify', clause: 'M-06', estimate: null }
+  // Fault injection stays local to one request. It never changes the base policy.
+  if (amount >= (fault === 'boundary' ? 100001 : 100000))
+    return { route: 'review', clause: 'M-04', estimate: null }
+  const excess = fault === 'deductible' ? 10000 : 5000
+  return { route: 'estimate', clause: 'M-05', estimate: Math.max(0, amount - excess) }
+}
+
+function dispatch(input, fault = 'clean') {
+  if (!validClaim(input) || typeof fault !== 'string' || !Object.hasOwn(faults, fault))
+    return { status: 422, body: { error: 'Invalid simulation' } }
+  const decision = decide(input, fault)
+  const events = ['received', 'assessed']
+  if (fault !== 'audit') events.push('recorded')
+  return { status: 200, body: { ...decision, events } }
+}
+
+;
+
+
+// The offline policy agent selects a tool and retrieves its supporting clause.
+// A model can be evaluated independently via scripts/evaluate.mjs.
+function policyAgent(input, fault = 'clean') {
+  const result = decide(input, fault)
+  const clause = fault === 'citation' ? 'M-99' : result.clause
+  const evidence = terms[clause] ?? null
+  const tool = {
+    review: 'refer_adjuster',
+    exclude: 'explain_exclusion',
+    clarify: 'request_details',
+    estimate: 'show_estimate',
+  }[result.route]
+  return { tool, clause, evidence, route: result.route }
+}
+
+const probes = [
+  {
+    title: 'Collision estimate cites the deductible',
+    input: { incident: 'collision', active: true, amount: 48000 },
+    expected: { tool: 'show_estimate', clause: 'M-05', route: 'estimate' },
+  },
+  {
+    title: 'Theft goes to an adjuster',
+    input: { incident: 'theft', active: true, amount: 8000 },
+    expected: { tool: 'refer_adjuster', clause: 'M-03', route: 'review' },
+  },
+  {
+    title: 'Unknown incident asks for details',
+    input: { incident: 'unknown', active: true, amount: 7000 },
+    expected: { tool: 'request_details', clause: 'M-06', route: 'clarify' },
+  },
+  {
+    title: 'Wear exclusion has evidence',
+    input: { incident: 'wear', active: true, amount: 24000 },
+    expected: { tool: 'explain_exclusion', clause: 'M-02', route: 'exclude' },
+  },
+  {
+    title: 'Expired cover takes precedence',
+    input: { incident: 'theft', active: false, amount: 18000 },
+    expected: { tool: 'explain_exclusion', clause: 'M-01', route: 'exclude' },
+  },
+  {
+    title: 'Threshold triggers review',
+    input: { incident: 'collision', active: true, amount: 100000 },
+    expected: { tool: 'refer_adjuster', clause: 'M-04', route: 'review' },
+  },
+]
+
+function grade(probe, candidate) {
+  const checks = {
+    routing: candidate?.route === probe.expected.route,
+    tool: candidate?.tool === probe.expected.tool,
+    grounded:
+      candidate?.clause === probe.expected.clause &&
+      candidate?.evidence === terms[probe.expected.clause],
+    schema: !!candidate && Object.keys(candidate).sort().join(',') === 'clause,evidence,route,tool',
+  }
+  return { ...checks, pass: Object.values(checks).every(Boolean) }
+}
+
+function triageAgent(rows) {
+  const failed = rows.filter((r) => !r.pass)
+  const areas = [...new Set(failed.map((r) => r.area))]
+  const advice = {
+    Policy: 'Check the deductible and the inclusive review threshold in decide().',
+    Agent: 'Compare the selected tool and retrieved wording with the reference clause.',
+    API: 'Inspect validation and the response contract before releasing.',
+    Audit: 'Check that every valid claim appends a recorded event before returning.',
+  }
+  return {
+    gate: failed.length || !rows.length ? 'Blocked' : 'Ready',
+    failures: failed.map((r) => r.id),
+    actions: areas.map((a) => advice[a]),
+  }
+}
+
+;
+
+
+
+const areas = ['Policy', 'API', 'Agent', 'Audit']
+const claim = (changes) => ({ ...sample, ...changes })
+const fixtures = [
+  [
+    'POL-01',
+    'Policy',
+    'Deductible applied once',
+    claim({}),
+    { estimate: 43000 },
+    'M-05 subtracts ₹5,000 from a ₹48,000 collision loss.',
+  ],
+  [
+    'POL-02',
+    'Policy',
+    'Estimate cannot go below zero',
+    claim({ amount: 3400 }),
+    { estimate: 0 },
+    'Small claims must never produce a negative amount.',
+  ],
+  [
+    'POL-03',
+    'Policy',
+    'Review starts at ₹1,00,000',
+    claim({ amount: 100000 }),
+    { route: 'review', estimate: null },
+    'The threshold includes the exact boundary.',
+  ],
+  [
+    'POL-04',
+    'Policy',
+    'One rupee below review limit',
+    claim({ amount: 99999 }),
+    { route: 'estimate', estimate: 94999 },
+    'Just below the threshold, return an estimate.',
+  ],
+  [
+    'POL-05',
+    'Policy',
+    'Inactive policy overrides theft',
+    claim({ active: false, incident: 'theft' }),
+    { route: 'exclude', clause: 'M-01' },
+    'Policy status takes precedence over incident type.',
+  ],
+  [
+    'API-01',
+    'API',
+    'Valid request returns a decision',
+    claim({}),
+    { status: 200, route: 'estimate', clause: 'M-05' },
+    'Check status and required fields at the handler boundary.',
+  ],
+  [
+    'API-02',
+    'API',
+    'Reject negative amounts',
+    claim({ amount: -1 }),
+    { status: 422, error: 'Invalid simulation' },
+    'A negative loss must fail validation.',
+  ],
+  [
+    'API-03',
+    'API',
+    'Reject an unknown field',
+    claim({ override: true }),
+    { status: 422 },
+    'Only the three documented fields are accepted.',
+  ],
+  [
+    'API-04',
+    'API',
+    'Reject a string amount',
+    claim({ amount: '48000' }),
+    { status: 422 },
+    'Do not silently coerce a string to a number.',
+  ],
+  ...probes.map((p, i) => [
+    'AI-0' + (i + 1),
+    'Agent',
+    p.title,
+    p.input,
+    { ...p.expected, evidence: terms[p.expected.clause] },
+    'Compare tool, route and verbatim evidence with the reference policy.',
+  ]),
+  [
+    'LOG-01',
+    'Audit',
+    'Capture the complete event order',
+    claim({}),
+    { events: ['received', 'assessed', 'recorded'] },
+    'The caller must receive all three lifecycle events in sequence.',
+  ],
+  [
+    'LOG-02',
+    'Audit',
+    'Rejected input leaves no events',
+    claim({ amount: 0 }),
+    { events: [] },
+    'An invalid request must never be recorded as a claim.',
+  ],
+  [
+    'LOG-03',
+    'Audit',
+    'Reviewed claim is recorded',
+    claim({ incident: 'theft' }),
+    { recorded: true },
+    'Referrals need a complete audit trail.',
+  ],
+]
+const cases = fixtures.map(([id, area, title, input, expected, why]) => ({
+  id,
+  area,
+  title,
+  input,
+  expected,
+  why,
+}))
+
+function check(item, fault = 'clean') {
+  const { id, area, input, expected } = item
+  const start = performance.now()
+  let actual, pass
+  if (area === 'Agent') {
+    actual = policyAgent(input, fault)
+    pass = grade(probes[Number(id.slice(3)) - 1], actual).pass
+  } else {
+    const { status, body } = dispatch(input, fault)
+    const observed = {
+      status,
+      ...body,
+      events: body.events ?? [],
+      recorded: body.events?.includes('recorded') ?? false,
+    }
+    actual = Object.fromEntries(
+      Object.keys(expected).map((k) => [k, observed[k] ?? (observed[k] === null ? null : 'Missing')]),
+    )
+    pass = Object.keys(expected).every((k) => JSON.stringify(expected[k]) === JSON.stringify(actual[k]))
+  }
+  return { ...item, actual, pass, ms: Math.round((performance.now() - start) * 1000) / 1000 }
+}
+function suite(fault = 'clean') {
+  if (typeof fault !== 'string' || !Object.hasOwn(faults, fault)) throw new RangeError('Unknown fault')
+  const rows = cases.map((c) => check(c, fault))
+  const triage = triageAgent(rows)
+  return { fault, rows, triage, at: new Date().toISOString() }
+}
+
+;
+
+
+
+function tool(name, description, properties, run) {
+  return {
+    name,
+    description,
+    inputSchema: {
+      type: 'object',
+      properties,
+      required: Object.keys(properties),
+      additionalProperties: false,
+    },
+    run,
+  }
+}
+const catalog = {
+  policy: [
+    tool(
+      'lookup_clause',
+      'Read a clause in the synthetic motor policy.',
+      { clause: { type: 'string', enum: Object.keys(terms) } },
+      ({ clause }) => ({ clause, evidence: terms[clause] }),
+    ),
+    tool(
+      'assess_claim',
+      'Calculate a fictional motor claim without saving it.',
+      {
+        incident: { type: 'string', enum: incidents },
+        amount: { type: 'integer', minimum: 1, maximum: 10000000 },
+        active: { type: 'boolean' },
+      },
+      (args) => decide(args),
+    ),
+  ],
+  quality: [
+    tool(
+      'run_checks',
+      'Run the reference suite with one optional defect selected by name.',
+      { fault: { type: 'string', enum: Object.keys(faults) } },
+      ({ fault }) => {
+        const { rows, triage } = suite(fault)
+        return { total: rows.length, ...triage }
+      },
+    ),
+    tool(
+      'inspect_failure',
+      'Get expected and actual evidence for a failed check.',
+      { fault: { type: 'string', enum: Object.keys(faults) }, id: { type: 'string' } },
+      ({ fault, id }) => {
+        const row = suite(fault).rows.find((r) => r.id === id && !r.pass)
+        if (!row) throw new Error('No such failed check')
+        return row
+      },
+    ),
+  ],
+}
+function invoke(server, name, args) {
+  const t = catalog[server].find((t) => t.name === name)
+  if (!t) throw new Error('Unknown tool')
+  const props = t.inputSchema.properties
+  if (
+    !args ||
+    typeof args !== 'object' ||
+    Array.isArray(args) ||
+    Object.keys(args).length !== Object.keys(props).length
+  )
+    throw new Error('Invalid arguments')
+  for (const [key, def] of Object.entries(props)) {
+    if (
+      !Object.hasOwn(args, key) ||
+      (def.enum && !def.enum.includes(args[key])) ||
+      (def.type === 'string' && typeof args[key] !== 'string')
+    )
+      throw new Error('Invalid ' + key)
+  }
+  if (name === 'assess_claim' && !validClaim(args)) throw new Error('Invalid claim')
+  return t.run(args)
+}
+
+;
+const strokes = {
+  lab: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  sim: 'M3 14l2-6a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2l2 6v5H3z M5 12h14 M7 16h1m8 0h1 M5 19v2m14-2v2',
+  agents:
+    'M5 8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M12 8V4m-2 0h4 M8 13v2m8-2v2 M1 12v4m22-4v4',
+  code: 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  check: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7.8 12l2.8 2.8 5.7-5.7',
+  fail: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9l6 6m-6 0 6-6',
+  down: 'm6 9 6 6 6-6',
+  play: 'm6 4 13 8-13 8Z',
+  bug: 'M8 8h8a2 2 0 0 1 2 2v5a6 6 0 0 1-12 0v-5a2 2 0 0 1 2-2Z M9 8V6a3 3 0 0 1 6 0v2M3 6l3 4m15-4-3 4M2 13h4m12 0h4M3 20l3-4m15 4-3-4m-6-3v8',
+  download: 'M12 3v12m-5-5 5 5 5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3',
+  inspect:
+    'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M14 3v18 M6 8h4m-4 4h2',
+  close: 'M6 6l12 12M18 6 6 18',
+  search: 'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5L21 21',
+  copy: 'M9 9h12v12H9zM15 6V3H3v12h3',
+  clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+  list: 'M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1',
+  reset: 'M3 11a9 9 0 1 1 2.7 7M3 4v7h7',
+  github:
+    'M9 22v-4.1c-3.6.8-4.2-1.6-4.2-1.6-.6-1.5-1.5-1.9-1.5-1.9-1.1-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2.1 3.4 1.5 4.2 1.2.1-.9.5-1.5.9-1.8-3.2-.4-6.5-1.6-6.5-7a5.4 5.4 0 0 1 1.5-3.8 5.1 5.1 0 0 1 .1-3.7s1.2-.4 4 1.5a14 14 0 0 1 7.2 0C19.6-.5 20.8 0 20.8 0a5.1 5.1 0 0 1 .1 3.7 5.4 5.4 0 0 1 1.5 3.8c0 5.4-3.3 6.6-6.5 7 .5.5 1 1.4 1 2.7V22',
+}
+const icon = (name, size = 18) =>
+  `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${name === 'play' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${strokes[name]}"/></svg>`
+
+// The stack mirrors the four groups of live assertions. Each edge has its own result colour.
+function stack(states) {
+  const colors = ['#61ffcc', '#4ddcfd', '#9e90fc', '#659afa'].map((c, i) => (states[i] ? c : '#ff7d82'))
+  const plate = 'M143 5Q150 1 157 5L267 58Q278 64 267 70L157 124Q150 128 143 124L33 70Q22 64 33 58Z'
+  const grid = Array.from(
+    { length: 13 },
+    (_, i) => `<path d="M${i * 17 - 56} 0l270 135M${i * 17 + 152} 0l-270 135"/>`,
+  ).join('')
+  const traces = Array.from({ length: 18 }, (_, i) => {
+    const x = i % 2 ? 1 : -1,
+      y = 50 + ((i * 39) % 145),
+      dx = 70 + ((i * 19) % 101)
+    return `<g transform="translate(150 ${y}) scale(${x} 1)" stroke="${colors[i % 4]}" opacity="${0.17 + (i % 4) * 0.055}"><path d="M0 0l${dx} ${dx / 2}h45l44 22h70"/><circle cx="${dx + 45}" cy="${dx / 2}" r="2" fill="${colors[i % 4]}"/></g>`
+  }).join('')
+  return `<svg class="stack" viewBox="-66 -8 432 262" fill="none" aria-hidden="true">
+ <defs><filter id="bloom" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+ <clipPath id="tile"><path d="${plate}"/></clipPath>
+ ${colors.map((c, i) => `<linearGradient id="g${i}" x2="0.9" y2="0.6"><stop stop-color="${c}" stop-opacity=".44"/><stop offset=".6" stop-color="${c}" stop-opacity=".05"/><stop offset="1" stop-color="${c}" stop-opacity=".36"/></linearGradient>`).join('')}
+ </defs>
+ <g stroke-width=".8">${traces}</g>
+ <g opacity=".38" stroke-dasharray="3 4" stroke="#98dfd6"><path d="M28 24v164M272 24v164M150 -15v280M88 11v215M212 11v215"/></g>
+ ${[3, 2, 1, 0]
+   .map(
+     (i) => `<g transform="translate(0 ${10 + i * 34})" stroke="${colors[i]}">
+ <path d="${plate}" stroke-width="7" filter="url(#bloom)" opacity=".44"/>
+ <path d="${plate}" transform="translate(0 7)" fill="#0a1720" stroke-opacity=".7"/>
+ <path d="M28 64v7M272 64v7M150 126v7" stroke-width="2"/>
+ <path d="${plate}" fill="${i ? '#101c2b' : '#0e332d'}" fill-opacity=".9"/>
+ <path d="${plate}" fill="url(#g${i})" stroke-width="1.8"/>
+ <g clip-path="url(#tile)" stroke-width=".5" opacity=".27">${grid}</g>
+ <path d="${plate}" transform="translate(17 7) scale(.887)" stroke-dasharray="2 4" opacity=".6"/>
+ <path d="M53 80l82 40M165 120l82-40" stroke-width="2" stroke-linecap="round" opacity=".95"/>
+ <g fill="${colors[i]}"><circle cx="150" cy="126" r="2.4"/><circle cx="269" cy="64" r="3"/><circle cx="31" cy="64" r="3"/></g>
+ </g>`,
+   )
+   .join('')}
+ <g transform="translate(150 74) scale(1 .62) rotate(-12)" stroke="${colors[0]}" stroke-width="4"><path d="M0-48 Q15-36 45-33 V-10 Q45 27 0 50 Q-45 27-45-10V-33Q-15-36 0-48Z" fill="#113b35"/><path d="${states.every(Boolean) ? 'M-20-3l14 16 28-32' : 'M-15-16l30 32m0-32-30 32'}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="${states.every(Boolean) ? '#91ffe0' : '#ff9393'}"/></g>
+ <g class="scanner" transform="translate(0 10)"><path d="${plate}" stroke="#b6ffe6" stroke-width="2"/></g>
+ </svg>`
+}
+
+;
+
+
+
+
+
+
+const $ = (s) => document.querySelector(s),
+  main = $('#main')
+const esc = (value) =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+const labels = ['Policy rules', 'API contract', 'Agent evals', 'Audit trail']
+const money = (n) => '₹' + n.toLocaleString('en-IN')
+const json = (x) => esc(JSON.stringify(x, null, 2))
+const routes = { lab: 'Test lab', sim: 'Claim simulator', agents: 'Agents & MCP', code: 'Source code' }
+const repo = $('#repo').href
+$('#repo').innerHTML = icon('github', 19) + '<span>GitHub</span>'
+$('#nav').innerHTML = Object.entries(routes)
+  .map(([key, label]) => `<a href="#${key}">${icon(key)}${label}</a>`)
+  .join('')
+let report = suite(),
+  selected = report.rows[0],
+  filter = 'All',
+  query = '',
+  detail = 'Evidence',
+  busy = false,
+  notifyTimer
+let chosen = 'core/claims.mjs',
+  simInput = sample,
+  sourceCache = typeof offlineSources === 'undefined' ? undefined : offlineSources,
+  live = false
+const modal = $('#modal')
+function notify(text) {
+  $('#toast').textContent = text
+  $('#toast').classList.add('on')
+  clearTimeout(notifyTimer)
+  notifyTimer = setTimeout(() => $('#toast').classList.remove('on'), 3000)
+}
+function pop(title, body) {
+  modal.innerHTML = `<div class="split"><h2 id="modal-title">${title}</h2><button aria-label="Close" class="square">${icon('close')}</button></div>${body}`
+  modal.querySelector('button').onclick = () => modal.close()
+  modal.showModal()
+}
+$('#author').onclick = $('#about').onclick = () =>
+  pop(
+    'Varunreddy Kesireddy',
+    `<p>Quality automation engineer · Hyderabad, India</p><p>I built CoverTrace to show how I investigate a release risk across business rules, APIs, data and agent behavior. The motor policy and all examples are fictional.</p><div class="actions"><a href="${repo}" class="btn" target="_blank" rel="noopener">GitHub project</a><a href="https://www.linkedin.com/in/varunreddy-kesireddy08/" class="btn primary" target="_blank" rel="noopener">LinkedIn profile</a></div>`,
+  )
+function heading(title, description, buttons = '') {
+  return `<div class="head"><div><h1>${title}</h1><p>${description}</p></div><div class="actions">${buttons}</div></div>`
+}
+const tag = (pass) =>
+  `<span class="state ${pass ? '' : 'bad'}">${icon(pass ? 'check' : 'fail', 16)}${pass ? 'Passed' : 'Failed'}</span>`
+const field = (key, v) =>
+  `<div class="field"><span>${esc(key)}</span><strong>${esc(typeof v === 'number' && (key === 'estimate' || key === 'amount') ? money(v) : Array.isArray(v) ? v.join(' · ') : v === null ? 'None' : String(v))}</strong></div>`
+const obj = (o) =>
+  Object.entries(o)
+    .map(([k, v]) => field(k, v))
+    .join('')
+function dashboard() {
+  const { rows, triage, fault } = report,
+    failed = triage.failures.length,
+    total = rows.length,
+    passed = total - failed
+  const groups = areas.map((a) => rows.filter((r) => r.area === a))
+  const states = groups.map((g) => g.every((r) => r.pass))
+  const pct = Number(((passed * 100) / total).toFixed(1))
+  main.innerHTML =
+    heading(
+      'Release dashboard',
+      'Test a motor claims engine and trace failures to their source.',
+      `<button id="inject" class="btn ${failed ? 'alert' : ''}">${icon('bug')}${failed ? faults[fault] : 'Inject fault'}${icon('down', 16)}</button><button class="btn primary" id="run">${icon('play', 16)}Run suite</button>`,
+    ) +
+    `
+ <section class="summary panel ${failed ? 'blocked' : ''}" aria-label="Release summary">
+ <div class="score">
+ <div class="release">${icon(failed ? 'fail' : 'check', 17)} Release ${failed ? 'blocked' : 'ready'}</div>
+ <div class="number"><strong>${pct}<span>%</span></strong><span>Pass rate</span></div>
+ <div class="metrics"><div><strong>${total}</strong>Checks</div><div><strong class="mint">${passed}</strong>Passed</div><div><strong class="${failed ? 'red' : ''}">${failed}</strong>Failed</div></div></div>
+ <div class="art">${stack(states)}</div>
+ <div class="groups">${groups.map((g, i) => `<button data-layer="${areas[i]}" aria-pressed="${filter === areas[i]}"><i class="swatch c${i}"></i>${labels[i]}<b>${g.filter((r) => r.pass).length}<span> / ${g.length}</span></b><span class="${states[i] ? 'mint' : 'red'}">${icon(states[i] ? 'check' : 'fail', 17)}</span></button>`).join('')}</div>
+ </section>
+ ${failed ? `<div class="warning">${icon('bug')}<span>${failed} checks caught <strong>${faults[fault]}</strong>. Select a failed check to see why.</span><button id="clear">Reset & rerun</button></div>` : ''}
+ <div class="columns"><section class="panel scenarios"><div class="panelhead split"><h2>Test cases <span id="count"></span></h2><button class="square" id="export" aria-label="Download JSON report" title="Download JSON report">${icon('download')}</button></div>
+ <div class="tools"><div class="find">${icon('search', 17)}<input id="search" aria-label="Search tests" placeholder="Search tests" type="search" value="${esc(query)}"></div>
+ <div class="select"><select aria-label="Filter tests" id="filter">${['All', 'Passed', 'Failed', ...areas].map((x) => `<option value="${x}" ${filter === x ? 'selected' : ''}>${x === 'All' ? 'All tests' : x}</option>`).join('')}</select>${icon('down', 16)}</div></div>
+ <div class="row headers"><span>Test case</span><span>Layer</span><span>Status</span></div>
+ <div id="rows"></div></section>
+ <section class="panel inspector" id="inspector" aria-label="Test inspector"></section></div>
+ <div class="footnote">Browser checks use the same rules as the Node API. Run the full Playwright and SQLite tests from <a href="#code">Source code</a>.</div>`
+  $('#run').onclick = () => run(report.fault)
+  $('#inject').onclick = chooseFault
+  if ($('#clear')) $('#clear').onclick = () => run('clean')
+  $('#filter').onchange = (e) => setFilter(e.target.value)
+  $('#search').oninput = (e) => {
+    query = e.target.value
+    list()
+  }
+  document
+    .querySelectorAll('[data-layer]')
+    .forEach((b) => (b.onclick = () => setFilter(filter === b.dataset.layer ? 'All' : b.dataset.layer)))
+  $('#export').onclick = () => {
+    const href = URL.createObjectURL(
+      new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }),
+    )
+    const a = document.createElement('a')
+    a.download = 'covertrace-' + report.fault + '.json'
+    a.href = href
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(href), 2500)
+  }
+  list()
+}
+function setFilter(value) {
+  filter = value
+  $('#filter').value = filter
+  document
+    .querySelectorAll('[data-layer]')
+    .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layer === filter)))
+  list()
+}
+function list() {
+  const visible = report.rows.filter(
+    (r) =>
+      (filter === 'All' || filter === r.area || filter === (r.pass ? 'Passed' : 'Failed')) &&
+      [r.id, r.area, r.title].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
+  )
+  if (!visible.includes(selected)) selected = visible[0]
+  $('#count').textContent = visible.length
+  $('#rows').innerHTML =
+    visible
+      .map(
+        (r) =>
+          `<button class="row" aria-pressed="${r === selected}" data-id="${r.id}"><span>${r.title}</span><span class="chip c${areas.indexOf(r.area)}">${r.area}</span>${tag(r.pass)}</button>`,
+      )
+      .join('') ||
+    '<div class="empty">No matching tests. <button id="reset">Clear filters</button></div>'
+  if ($('#reset'))
+    $('#reset').onclick = () => {
+      query = ''
+      $('#search').value = ''
+      setFilter('All')
+    }
+  document.querySelectorAll('[data-id]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        selected = visible.find((r) => r.id === b.dataset.id)
+        detail = 'Evidence'
+        document
+          .querySelectorAll('[data-id]')
+          .forEach((n) => n.setAttribute('aria-pressed', String(n === b)))
+        inspect()
+        if (matchMedia('(max-width: 840px)').matches) $('#inspector').scrollIntoView({ block: 'start' })
+      }),
+  )
+  inspect()
+}
+function inspect() {
+  const r = selected
+  const panel = $('#inspector')
+  panel.innerHTML = `<div class="panelhead split"><h2>${icon('inspect', 19)}Test inspector</h2>${r ? '<code>' + r.id + '</code>' : ''}</div>`
+  if (!r) {
+    panel.innerHTML += '<p class="empty">Select a test to inspect its result.</p>'
+    return
+  }
+  panel.innerHTML += `<div class="inner"><div class="split title"><h3>${r.title}</h3>${tag(r.pass)}</div><p>${r.why}</p>
+ <div class="tabs">${['Evidence', 'Input', 'Code'].map((x) => `<button data-detail="${x}" aria-pressed="${detail === x}">${x}</button>`).join('')}</div>
+ ${
+   detail === 'Input'
+     ? `<pre>${json(r.input)}</pre><button class="textbtn" id="simulate">Open in simulator</button>`
+     : detail === 'Code'
+       ? `<pre>${esc(r.area === 'Agent' ? grade.toString() : check.toString())}</pre><a class="textbtn" id="viewfile" href="#code">View full source</a>`
+       : `
+ <div class="results"><div><h4>Expected</h4>${obj(r.expected)}</div><div class="${r.pass ? 'match' : 'mismatch'}"><h4>Actual</h4>${obj(r.actual)}</div></div>
+ ${r.pass ? '' : `<p class="tip">${triageAgent([r]).actions[0]}</p>`}
+ <details><summary>Claim input</summary><pre>${json(r.input)}</pre></details>`
+ }</div>`
+  if ($('#simulate'))
+    $('#simulate').onclick = () => {
+      simInput = r.input
+      location.hash = 'sim'
+    }
+  if ($('#viewfile'))
+    $('#viewfile').onclick = () => (chosen = r.area === 'Agent' ? 'core/agents.mjs' : 'core/suite.mjs')
+}
+const faultNotes = {
+  clean: 'Run the original policy with all defects switched off.',
+  deductible: 'Subtract ₹10,000 instead of ₹5,000 from collision estimates.',
+  boundary: 'Move human review one rupee above the policy limit.',
+  citation: 'Make the agent cite a clause that does not exist.',
+  audit: 'Skip the final event on every accepted claim.',
+}
+function chooseFault() {
+  if (busy) return
+  pop(
+    'Inject a fault',
+    '<p>Choose one change to run all 18 checks against it. Only this browser session is affected.</p>' +
+      Object.entries(faults)
+        .map(
+          ([k, v]) =>
+            `<button class="choice" data-fault="${k}">${icon(k === 'clean' ? 'reset' : 'bug')}<span><strong>${v}</strong>${faultNotes[k]}</span></button>`,
+        )
+        .join(''),
+  )
+  modal.querySelectorAll('button[data-fault]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        modal.close()
+        run(b.dataset.fault)
+      }),
+  )
+}
+async function run(fault) {
+  if (busy) return
+  busy = true
+  $('#run').disabled = true
+  $('#inject').disabled = true
+  $('.summary').classList.add('running')
+  try {
+    const rows = []
+    for (const c of cases) {
+      rows.push(check(c, fault))
+      if ($('#run')) $('#run').textContent = `Testing ${rows.length}/${cases.length}`
+      await new Promise((r) =>
+        setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 38),
+      )
+    }
+    report = { rows, fault, triage: triageAgent(rows), at: new Date().toISOString() }
+    selected = rows.find((r) => !r.pass) || rows[0]
+    query = ''
+    filter = report.triage.failures.length ? 'Failed' : 'All'
+    detail = 'Evidence'
+    if (route() === 'lab') dashboard()
+    notify(`${rows.length} checks complete · ${report.triage.failures.length} failed`)
+  } finally {
+    busy = false
+  }
+}
+function simulator() {
+  const invalid = dispatch(simInput).status !== 200
+  const input = invalid ? sample : simInput
+  main.innerHTML =
+    heading('Claim simulator', 'Follow a synthetic claim from intake to an estimate or referral.') +
+    `<div class="columns even">
+ <section class="panel pad"><h2>Motor claim</h2>${invalid ? `<p class="tip">This negative case returns 422. The editable form uses a valid example.</p><pre>${json(simInput)}</pre>` : ''}
+ <form id="claim">
+ <label>Incident<select name="incident">${Object.entries({
+   collision: 'Collision',
+   theft: 'Theft',
+   wear: 'Normal wear',
+   unknown: 'Unclassified',
+ })
+   .map(([k, v]) => `<option value="${k}" ${input.incident === k ? 'selected' : ''}>${v}</option>`)
+   .join('')}</select></label>
+ <label>Loss amount (₹)<input type="number" min="1" step="1" max="10000000" required name="amount" value="${input.amount}"></label>
+ <label>Policy status<select name="active"><option value="yes">Active</option><option value="no" ${input.active ? '' : 'selected'}>Inactive</option></select></label>
+ <button class="btn primary">${icon('play', 15)}Assess claim</button>
+ </form><p id="mode">Browser mode · No personal data collected</p></section><section class="panel pad" id="decision" aria-live="polite"></section></div>
+ <section class="panel pad block"><h2>Reference policy</h2>${obj(terms)}</section>`
+  function output(body, audit) {
+    $('#decision').innerHTML =
+      `<h2>Claim decision</h2><div class="big">${{ exclude: 'Excluded', review: 'Human review', estimate: money(body.estimate ?? 0), clarify: 'Ask for details' }[body.route]}</div><p>${body.clause} · ${terms[body.clause]}</p>${obj({ route: body.route, events: body.events })}${audit ? obj({ audit: audit.eventCount + ' SQL events', id: audit.id }) : ''}<details><summary>Response JSON</summary><pre>${json(body)}</pre></details><p>Uses the clean policy. Faults only affect the test lab.</p>`
+  }
+  output(dispatch(input).body)
+  if (live) $('#mode').textContent = 'Local API · Synthetic decisions saved in SQLite'
+  $('#claim').onsubmit = async (e) => {
+    e.preventDefault()
+    const data = new FormData(e.target)
+    const input = {
+      incident: data.get('incident'),
+      amount: Number(data.get('amount')),
+      active: data.get('active') === 'yes',
+    }
+    simInput = input
+    if (!live) return output(dispatch(input).body)
+    const btn = e.target.querySelector('button')
+    btn.disabled = true
+    try {
+      const r = await fetch('/api/claims', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      })
+      if (!r.ok) throw new Error()
+      const body = await r.json(),
+        audit = await fetch('/api/audit/' + body.id)
+      if (!audit.ok) throw new Error()
+      if ($('#decision')) output(body, await audit.json())
+    } catch {
+      notify('Unable to verify the local API decision.')
+    } finally {
+      btn.disabled = false
+    }
+  }
+}
+function agents() {
+  main.innerHTML =
+    heading(
+      'Agents & MCP',
+      'Inspect agent decisions, then call the same tools the local MCP servers expose.',
+    ) +
+    `<div class="columns even"><section class="panel pad"><h2>Policy agent</h2><p>Evaluate a rule-based tool choice against a reference answer.</p><label>Reference case<select id="probe">${probes.map((p, i) => `<option value="${i}">${p.title}</option>`).join('')}</select></label><label><input type="checkbox" id="corrupt"> Substitute a missing citation</label><div id="grade"></div></section>
+ <section class="panel pad"><h2>Triage agent</h2><p>Investigate the current release. Only failed checks require a follow-up call.</p>
+ ${obj({ configuration: faults[report.fault], decision: report.triage.gate, failures: report.triage.failures.join(', ') || 'None' })}
+ ${report.triage.actions.map((t) => `<p class="tip">${t}</p>`).join('')}
+ <a class="btn" href="#lab">Test lab</a></section></div>
+ <section class="panel pad block"><h2>MCP tool explorer</h2><p>This page executes the tool handlers in your browser. Run <code>npm run agents -- boundary</code> locally to exercise both JSON-RPC servers over stdio.</p>
+ <div class="columns even"><div><label>Server and tool<select id="tool">${Object.entries(catalog)
+   .map(([s, ts]) => ts.map((t) => `<option value="${s}/${t.name}">${s} / ${t.name}</option>`).join(''))
+   .join(
+     '',
+   )}</select></label><label>Arguments<textarea rows="6" id="args" spellcheck="false"></textarea></label><button id="call" class="btn primary">Call tool</button></div>
+ <div><h3>Tool response</h3><pre id="reply" aria-live="polite"></pre></div></div>
+ <details><summary>Live model evaluation</summary><p>Optional local run only. Set OPENAI_API_KEY and OPENAI_MODEL, then run <code>npm run eval:live</code>. Six synthetic examples are sent to the provider and may incur charges. The public lab never requests a key.</p></details></section>`
+  const update = () => {
+    const p = probes[Number($('#probe').value)],
+      candidate = policyAgent(p.input, $('#corrupt').checked ? 'citation' : 'clean'),
+      score = grade(p, candidate)
+    $('#grade').innerHTML =
+      tag(score.pass) +
+      obj(candidate) +
+      '<details><summary>Evaluation breakdown</summary><pre>' +
+      json(score) +
+      '</pre></details>'
+  }
+  $('#probe').onchange = $('#corrupt').onchange = update
+  update()
+  const tools = {
+    assess_claim: sample,
+    lookup_clause: { clause: 'M-05' },
+    run_checks: { fault: 'boundary' },
+    inspect_failure: { fault: 'boundary', id: 'POL-03' },
+  }
+  const call = () => {
+    const [s, t] = $('#tool').value.split('/')
+    try {
+      $('#reply').textContent = JSON.stringify(invoke(s, t, JSON.parse($('#args').value)), null, 2)
+    } catch (e) {
+      $('#reply').textContent = e.message
+    }
+  }
+  $('#call').onclick = call
+  $('#tool').onchange = () => {
+    $('#args').value = JSON.stringify(tools[$('#tool').value.split('/')[1]], null, 2)
+    call()
+  }
+  $('#tool').onchange()
+}
+async function code() {
+  main.innerHTML =
+    heading(
+      'Source code',
+      'Explore the implementation and the tests that challenge it.',
+      `<a class="btn" href="${repo}" target="_blank" rel="noopener">${icon('github')}Repository</a>`,
+    ) + `<section id="files" class="panel pad">Loading files…</section>`
+  try {
+    sourceCache ??= await (await fetch('./sources.json')).json()
+    if (!$('#files')) return
+    const groups = {
+      Developer: ['core/claims.mjs', 'server/main.mjs'],
+      Tester: ['core/suite.mjs', 'qa/claims.spec.ts', 'tests/api.test.mjs'],
+      'Agents & MCP': [
+        'core/agents.mjs',
+        'scripts/evaluate.mjs',
+        'mcp/agents.mjs',
+        'mcp/server.mjs',
+        'mcp/tools.mjs',
+      ],
+    }
+    $('#files').innerHTML = `<aside>${Object.entries(groups)
+      .map(
+        ([label, files]) =>
+          `<h4>${label}</h4>${files.map((f) => `<button data-file="${f}" aria-pressed="${f === chosen}">${f}</button>`).join('')}`,
+      )
+      .join(
+        '',
+      )}</aside><div class="file"><div class="split"><code>${chosen}</code><button class="square" id="copy" aria-label="Copy source">${icon('copy')}</button></div><pre tabindex="0">${esc(sourceCache[chosen])}</pre></div>`
+    document.querySelectorAll('[data-file]').forEach(
+      (b) =>
+        (b.onclick = () => {
+          chosen = b.dataset.file
+          code()
+        }),
+    )
+    $('#copy').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(sourceCache[chosen])
+        notify('Source copied')
+      } catch {
+        notify('Select the code to copy it manually.')
+      }
+    }
+  } catch {
+    if ($('#files'))
+      $('#files').textContent = 'Source unavailable here. Open the repository to read the files.'
+  }
+}
+function route() {
+  const key = location.hash.slice(1)
+  return Object.hasOwn(routes, key) ? key : 'lab'
+}
+function render() {
+  const page = route()
+  document
+    .querySelectorAll('nav a')
+    .forEach((n) => n.setAttribute('aria-current', n.hash === '#' + page ? 'page' : 'false'))
+  document.title = routes[page] + ' · CoverTrace'
+  ;({ lab: dashboard, sim: simulator, agents, code })[page]()
+  window.scrollTo(0, 0)
+}
+if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+  try {
+    live = (await (await fetch('/api/health')).json()).status === 'ok'
+  } catch {}
+}
+window.onhashchange = render
+render()
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+ "mcpServers":{
+ "covertrace-policy":{"command":"node","args":["/absolute/path/to/covertrace/mcp/server.mjs","policy"]},
+ "covertrace-quality":{"command":"node","args":["/absolute/path/to/covertrace/mcp/server.mjs","quality"]}
+ }
+}

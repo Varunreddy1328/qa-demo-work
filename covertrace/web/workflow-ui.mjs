@@ -147,7 +147,7 @@ export function renderWorkflow({ main, icon, esc, heading, notify, pop, codeLink
     const failed = failures
       .map(
         (r) =>
-          `<div class="tip"><b>${esc(r.id)} · ${esc(r.title)}</b><div>Expected ${esc(present(r.expected))}. Received ${esc(present(r.actual))}.</div></div>`,
+          `<div class="tip"><b>${esc(r.id)} · ${esc(r.title)} · ${fmt(r.input.amount)}</b><div>Expected ${esc(present(r.expected))}. Received ${esc(present(r.actual))}.</div></div>`,
       )
       .join('')
     const resultRows = results
@@ -177,10 +177,10 @@ export function renderWorkflow({ main, icon, esc, heading, notify, pop, codeLink
       `<p>${verified ? 'The pipeline type-checked the script, started a Node service and verified a SQLite audit row for each API example.' : 'These six rule checks run in this tab. Use GitHub Actions to execute the generated Playwright spec.'}</p>
       <div class="tablewrap"><table><thead><tr><th>ID</th><th>Case</th><th>Status</th><th>${verified ? 'Time' : 'Actual'}</th></tr></thead><tbody>${resultRows}</tbody></table></div>
       <button class="textbtn" data-source=".github/workflows/covertrace.yml">View pipeline YAML</button>`,
-      `<div class="outcome"><strong class="${status ? 'mint' : 'red'}">${passed}/${results.length}</strong><div><h3>${verified ? 'Generated tests passed' : status ? 'Rule checks passed' : 'Release blocked'}</h3><p>${verified ? '6 API & database tests · 1 UI test' : failures.length + ' mismatches · ' + rows.length + ' rule checks'}</p></div></div>
+      `<div class="outcome"><strong class="${status ? 'mint' : 'red'}">${passed}/${results.length}</strong><div><h3>${verified ? 'Generated tests passed' : status ? 'Rule checks passed' : 'Release blocked'}</h3><p>${verified ? '6 API & database tests · 1 UI test' : failures.length + (failures.length === 1 ? ' mismatch' : ' mismatches') + ' · ' + rows.length + ' rule checks'}</p></div></div>
       ${failed}
-      ${verified ? `<p>The analyst suggested ${esc(choices.analyst)}, the deductible clause. The validator matched this requirement to M-04, the review threshold. The reporting agent recommends you ${esc(choices.reporter)}. The release decision uses the test results.</p><p>GitHub Actions attached the generated spec, case plan, HTML report, JUnit XML and browser evidence to this run. GitHub may require sign-in to download artifacts.</p>` : `<p>${status ? 'The requirement matches the current code for these examples.' : 'Check the implementation against the acceptance rules before release.'}</p>`}
-      <div class="actions"><button id="see-results" class="btn">Inspect results</button>${verified ? `<a href="${evidenceUrl}" target="_blank" rel="noopener" class="textbtn">GitHub artifact</a>` : '<button class="textbtn" id="export-all">Export JSON</button>'}</div>`,
+      ${verified ? `<p>The analyst suggested ${esc(choices.analyst)}, the deductible clause. The validator matched this requirement to M-04, the review threshold. The reporting agent recommends you ${esc(choices.reporter)}. The release decision uses the test results.</p><p>GitHub Actions attached the generated spec, case plan, HTML report, JUnit XML and browser evidence to this run. GitHub may require sign-in to download artifacts.</p>` : `<p>${status ? 'The requirement matches the current code for these examples.' : 'The claim handler returned HTTP 200, but the decision disagrees with the requirement.'}</p>`}
+      <div class="actions">${failures.length ? '<button class="textbtn" data-source="core/claims.mjs">Inspect developer implementation</button>' : ''}<button id="see-results" class="btn">Inspect results</button>${verified ? `<a href="${evidenceUrl}" target="_blank" rel="noopener" class="textbtn">GitHub artifact</a>` : '<button class="textbtn" id="export-all">Export JSON</button>'}</div>`,
     ]
     const roleText = [
       'Requirement analysis',
@@ -225,7 +225,8 @@ export function renderWorkflow({ main, icon, esc, heading, notify, pop, codeLink
   q('#guide').onclick = () =>
     pop(
       'Run the AI pipeline',
-      `<p>The public preview runs in this tab. To launch the real model, use GitHub Actions with repository write access, or fork the repository and enable Actions in your fork.</p>
+      `<p>On a push to main, the agents read <a href="${home}/blob/main/covertrace/requirements/feature.txt" rel="noopener" target="_blank">the feature brief</a> from the same revision as the developer code.</p>
+    <p>The public preview runs in this tab. To launch the real model, use GitHub Actions with repository write access, or fork the repository and enable Actions in your fork.</p>
     <ol><li>Choose <b>CoverTrace quality gate</b> and select <b>Run workflow</b> on main.</li><li>Choose a sample or paste one supported synthetic requirement. The input and report will be public.</li><li>Open the completed run and download the orchestration artifact.</li></ol>
     <a href="${actions}" class="btn primary" rel="noopener" target="_blank">Open GitHub Actions</a>`,
     )

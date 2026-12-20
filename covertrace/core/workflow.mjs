@@ -183,7 +183,7 @@ for (const item of examples) {
 test('UI · ' + examples[1].id, async ({page}, info) => {
   const item = examples[1]
   await page.goto('/#sim')
-  await page.getByLabel('Incident', {exact:true}).selectOption(item.input.incident)
+  await page.getByRole('combobox', {name:/^Incident/}).selectOption(item.input.incident)
   await page.getByLabel('Loss amount').fill(String(item.input.amount))
   await page.getByRole('button',{name:'Assess claim'}).click()
   const decision = page.locator('#decision')

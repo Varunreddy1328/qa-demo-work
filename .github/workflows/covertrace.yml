@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - name: Verify the public demo matches the committed HTML
         run: |
-          url="https://raw.githack.com/Varunreddy1328/qa-demo-work/main/covertrace/CoverTrace.html"
+          url="https://raw.githack.com/Varunreddy1328/qa-demo-work/$GITHUB_SHA/covertrace/CoverTrace.html"
           for attempt in 1 2 3 4; do
             if curl --fail --silent --show-error --location --max-time 25 --write-out 'HTTP %{http_code} %{content_type} %{size_download} bytes\n' "$url" -o "$RUNNER_TEMP/demo.html" && cmp -s "$RUNNER_TEMP/demo.html" covertrace/CoverTrace.html; then
               echo "Verified the public HTML against the repository."

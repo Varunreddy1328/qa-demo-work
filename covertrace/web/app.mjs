@@ -178,6 +178,13 @@ function inspect() {
  ${r.pass ? '' : `<p class="tip">${triageAgent([r]).actions[0]}</p>`}
  <details><summary>Claim input</summary><pre>${json(r.input)}</pre></details>`
  }</div>`
+  panel.querySelectorAll('[data-detail]').forEach((button) => {
+    button.onclick = () => {
+      detail = button.dataset.detail
+      inspect()
+      panel.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true })
+    }
+  })
   if ($('#simulate'))
     $('#simulate').onclick = () => {
       simInput = r.input

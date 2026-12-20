@@ -2,6 +2,7 @@ import { suite, areas, cases, check } from './core/suite.mjs'
 import { sample, faults, terms, dispatch } from './core/claims.mjs'
 import { policyAgent, triageAgent, grade, probes } from './core/agents.mjs'
 import { catalog, invoke } from './mcp/tools.mjs'
+import { renderWorkflow } from './workflow-ui.mjs'
 import { icon, stack } from './visual.mjs'
 
 const $ = (s) => document.querySelector(s),
@@ -15,7 +16,13 @@ const esc = (value) =>
 const labels = ['Policy rules', 'API contract', 'Agent evals', 'Audit trail']
 const money = (n) => '₹' + n.toLocaleString('en-IN')
 const json = (x) => esc(JSON.stringify(x, null, 2))
-const routes = { lab: 'Test lab', sim: 'Claim simulator', agents: 'Agents & MCP', code: 'Source code' }
+const routes = {
+  flow: 'AI workflow',
+  lab: 'Test lab',
+  sim: 'Claim simulator',
+  agents: 'Agents & MCP',
+  code: 'Source code',
+}
 const repo = $('#repo').href
 $('#repo').innerHTML = icon('github', 19) + '<span>GitHub</span>'
 $('#nav').innerHTML = Object.entries(routes)
@@ -367,7 +374,22 @@ async function code() {
     sourceCache ??= await (await fetch('./sources.json')).json()
     if (!$('#files')) return
     const groups = {
-      Developer: ['core/claims.mjs', 'server/main.mjs'],
+      Developer: [
+        'core/claims.mjs',
+        'server/main.mjs',
+        'web/index.html',
+        'web/app.mjs',
+        'web/workflow-ui.mjs',
+        'web/style.css',
+        'web/visual.mjs',
+      ],
+      Orchestration: [
+        'core/workflow.mjs',
+        'scripts/orchestrate.mjs',
+        'scripts/ci-model.sh',
+        '.github/workflows/covertrace.yml',
+        'tests/workflow.test.mjs',
+      ],
       Tester: ['core/suite.mjs', 'qa/claims.spec.ts', 'tests/api.test.mjs'],
       'Agents & MCP': [
         'core/agents.mjs',
@@ -407,7 +429,7 @@ async function code() {
 }
 function route() {
   const key = location.hash.slice(1)
-  return Object.hasOwn(routes, key) ? key : 'lab'
+  return Object.hasOwn(routes, key) ? key : 'flow'
 }
 function render() {
   const page = route()
@@ -415,7 +437,25 @@ function render() {
     .querySelectorAll('nav a')
     .forEach((n) => n.setAttribute('aria-current', n.hash === '#' + page ? 'page' : 'false'))
   document.title = routes[page] + ' · CoverTrace'
-  ;({ lab: dashboard, sim: simulator, agents, code })[page]()
+  ;({
+    flow: () =>
+      renderWorkflow({
+        main,
+        icon,
+        esc,
+        heading,
+        notify,
+        pop,
+        codeLink: (file) => {
+          chosen = file
+          location.hash = 'code'
+        },
+      }),
+    lab: dashboard,
+    sim: simulator,
+    agents,
+    code,
+  })[page]()
   window.scrollTo(0, 0)
 }
 if (['localhost', '127.0.0.1'].includes(location.hostname)) {

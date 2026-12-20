@@ -4,6 +4,16 @@ await cp('web', 'dist', { recursive: true })
 await cp('core', 'dist/core', { recursive: true })
 const sources = {}
 for (const path of [
+  'core/workflow.mjs',
+  'scripts/orchestrate.mjs',
+  'scripts/ci-model.sh',
+  '.github/workflows/covertrace.yml',
+  'tests/workflow.test.mjs',
+  'web/index.html',
+  'web/app.mjs',
+  'web/workflow-ui.mjs',
+  'web/style.css',
+  'web/visual.mjs',
   'core/claims.mjs',
   'server/main.mjs',
   'core/suite.mjs',
@@ -15,7 +25,9 @@ for (const path of [
   'mcp/server.mjs',
   'mcp/tools.mjs',
 ]) {
-  sources[path] = await readFile(path, 'utf8')
+  sources[path] = path.startsWith('.github/')
+    ? await readFile('../' + path, 'utf8').catch(() => readFile(path, 'utf8'))
+    : await readFile(path, 'utf8')
 }
 await writeFile('dist/sources.json', JSON.stringify(sources))
 console.log('Built CoverTrace in dist/')

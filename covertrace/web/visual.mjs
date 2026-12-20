@@ -1,4 +1,9 @@
 const strokes = {
+  flow: 'M4 3h5v5H4zM15 16h5v5h-5zM4 16h5v5H4zM6.5 8v8M6.5 12h11v4',
+  sheet: 'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6m-6 4h5',
+  layers: 'M2 7 12 2 22 7 12 12z M2 12l10 5 10-5M2 17l10 5 10-5',
+  report: 'M4 3v17h17 M9 15v-4m5 4V7m5 8v-5',
+  cases: 'M4 5h2v2H4zM10 6h10M4 11h2v2H4zM10 12h10M4 17h2v2H4zM10 18h10',
   lab: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   sim: 'M3 14l2-6a3 3 0 0 1 3-2h8a3 3 0 0 1 3 2l2 6v5H3z M5 12h14 M7 16h1m8 0h1 M5 19v2m14-2v2',
   agents:

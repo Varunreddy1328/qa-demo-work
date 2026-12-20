@@ -8,6 +8,9 @@ const modules = [
   'core/suite.mjs',
   'mcp/tools.mjs',
   'visual.mjs',
+  'core/workflow.mjs',
+  'receipt.mjs',
+  'workflow-ui.mjs',
   'app.mjs',
 ]
 const body = []
@@ -26,10 +29,6 @@ const html = (await read('index.html'))
     /<script type="module" src="\.\/app.mjs"><\/script>/,
     () => '<script type="module">' + script.replace(/<\/script/gi, '<\\/script') + '</script>',
   )
-if (
-  html.includes('src="./app.mjs"') ||
-  html.includes('href="./style.css"') ||
-  /^import\s/m.test(script)
-)
+if (html.includes('src="./app.mjs"') || html.includes('href="./style.css"') || /^import\s/m.test(script))
   throw new Error('Failed to bundle modules')
 await writeFile('dist/CoverTrace.html', html)

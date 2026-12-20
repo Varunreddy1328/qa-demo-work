@@ -11,7 +11,7 @@ class ReleaseLab {
   }
 }
 test.beforeEach(async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#lab')
 })
 test('catch the double deduction and restore the clean release', async ({ page }) => {
   const lab = new ReleaseLab(page)
@@ -83,7 +83,7 @@ test('dashboard has no serious or critical axe findings', async ({ page }) => {
 })
 
 test('standalone demo works offline and exposes agent failure evidence', async ({ page }, testInfo) => {
-  await page.goto('/CoverTrace.html')
+  await page.goto('/CoverTrace.html#lab')
   await expect(page.getByText('Release ready', { exact: true })).toBeVisible()
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow).toBeLessThanOrEqual(1)
@@ -95,4 +95,63 @@ test('standalone demo works offline and exposes agent failure evidence', async (
   await panel.getByRole('button', { name: 'Code', exact: true }).click()
   await panel.getByRole('link', { name: 'View full source' }).click()
   await expect(page.locator('pre')).toContainText('function grade(')
+})
+
+test('AI workflow exposes verified evidence, generated source and an editable story', async ({
+  page,
+}) => {
+  await page.goto('/#flow')
+  await expect(page.getByRole('heading', { name: 'AI orchestration' })).toBeVisible()
+  await expect(page.getByText('Verified CI run', { exact: true })).toBeVisible()
+  await expect(page.getByText('7/7', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Inspect Engineer stage' }).click()
+  await expect(page.getByLabel('Stage output').locator('pre').first()).toContainText(
+    "request.post('/api/claims'",
+  )
+  const spec = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Download spec' }).click()
+  expect((await spec).suggestedFilename()).toBe('CT-104.spec.ts')
+  await page
+    .getByLabel('Requirement', { exact: true })
+    .fill('Refer active collision claims of ₹90,000 or more for human review.')
+  await page.getByRole('button', { name: 'Run preview' }).click()
+  await expect(page.getByText('Release blocked', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Save report' })).toBeEnabled()
+  const report = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Save report' }).click()
+  expect((await report).suggestedFilename()).toBe('CT-104-report.html')
+  await page.getByRole('button', { name: 'Restore verified run' }).click()
+  await expect(page.getByText('7/7', { exact: true })).toBeVisible()
+})
+test('the standalone workflow can demonstrate an exception and open real developer code', async ({
+  page,
+}) => {
+  await page.goto('/CoverTrace.html')
+  await expect(page.getByText('Verified CI run', { exact: true })).toBeVisible()
+  await page.context().setOffline(true)
+  await page.getByLabel('Feature example').selectOption('theft')
+  await page.getByRole('button', { name: 'Try a defect' }).click()
+  await expect(page.getByRole('heading', { name: 'Release blocked' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Run preview' })).toBeEnabled()
+  await page.getByRole('button', { name: 'Open developer code' }).click()
+  await expect(page.locator('pre')).toContainText('function decide(')
+  await page.getByRole('button', { name: 'web/app.mjs', exact: true }).click()
+  await expect(page.locator('pre')).toContainText('function render()')
+})
+test('workflow is accessible and fits the viewport', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'AI orchestration' })).toBeVisible()
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(1)
+  await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
+  const failures = await page.evaluate(async () => {
+    const report = await (
+      window as Window & typeof globalThis & { axe: typeof import('axe-core') }
+    ).axe.run()
+    return report.violations
+      .filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))
+      .map((v) => [v.id, v.nodes.map((n) => n.target)])
+  })
+  expect(failures).toEqual([])
 })

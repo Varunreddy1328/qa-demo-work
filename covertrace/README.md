@@ -20,7 +20,9 @@ CoverTrace is a motor claims quality engineering project by [Varunreddy Kesiredd
 
 ## Run a real AI pipeline
 
-A push that changes this project on main triggers [CoverTrace quality gate](https://github.com/Varunreddy1328/qa-demo-work/actions/workflows/covertrace.yml). Users with repository write access can also choose **Run workflow** on main, select a sample and optionally enter one synthetic requirement. Fork the project to run it under your own account. Never enter employer or customer information in a public workflow.
+A push that changes this project on main triggers [CoverTrace quality gate](https://github.com/Varunreddy1328/qa-demo-work/actions/workflows/covertrace.yml). The AI job reads [requirements/feature.txt](requirements/feature.txt) from that same commit. Update that file alongside the implementation to verify the next supported feature. The committed example covers the ₹5,000 deductible (CT-105). The public walkthrough preserves the earlier collision threshold run (CT-104).
+
+Users with repository write access can also choose **Run workflow** on main, select a sample and optionally enter one synthetic requirement. Fork the project to run it under your own account. Never enter employer or customer information in a public workflow.
 
 The public browser view replays a recorded run and can compile and test edited rules in memory. **Run preview** does not call a model, write to a database or launch GitHub Actions. **Run in GitHub** opens instructions for the actual workflow. [The operator guide](docs/orchestration.md) explains the accepted grammar, tools, model and evidence.
 

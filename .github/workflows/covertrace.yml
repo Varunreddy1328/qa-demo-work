@@ -57,7 +57,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Analyze story, design cases, generate and run Playwright, then report
         env:
-          STORY: ${{ inputs.story || 'review' }}
+          STORY: ${{ inputs.story }}
           REQUIREMENT: ${{ inputs.requirement }}
         run: bash scripts/ci-model.sh
       - name: Attach AI evidence

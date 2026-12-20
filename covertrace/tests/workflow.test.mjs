@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
@@ -59,4 +60,14 @@ test('requirement prose is escaped in the report and excluded from the spec', ()
   assert.ok(!compileSpec(plan).includes('sample</b>'))
   const output = reportHTML({ plan, results: [], trace: [], mode: 'test', at: 'now', verdict: 'test' })
   assert.ok(output.includes('&lt;b&gt;sample&lt;/b&gt;'))
+})
+
+test('the feature brief in this revision produces a complete test plan', async () => {
+  const brief = await readFile(new URL('../requirements/feature.txt', import.meta.url), 'utf8')
+  const story = analyzeStory(brief.trim())
+  const plan = design(story)
+  assert.equal(plan.story.text, brief.trim())
+  assert.equal(plan.rows.length, 6)
+  assert.ok(plan.rows.every((row) => row.id.startsWith(story.id + '-')))
+  assert.ok(compileSpec(plan).includes(plan.rows[1].id))
 })

@@ -12,10 +12,14 @@ import {
 } from '../core/workflow.mjs'
 
 const useAI = process.argv.includes('--model')
-const preset = process.env.STORY || 'review'
-if (!Object.hasOwn(stories, preset)) throw new Error('Unknown requirement')
-const requirement = process.env.REQUIREMENT?.trim() || stories[preset]
-const story = analyzeStory(requirement)
+const preset = process.env.STORY?.trim()
+if (preset && !Object.hasOwn(stories, preset)) throw new Error('Unknown requirement')
+const override = process.env.REQUIREMENT?.trim()
+const brief = 'requirements/feature.txt'
+const source = override ? 'Custom requirement' : preset ? 'Sample ' + preset : brief
+const requirement = override || (preset ? stories[preset] : await readFile(brief, 'utf8'))
+const story = analyzeStory(requirement.trim())
+console.log('Verifying ' + story.id + ' from ' + source)
 const trace = [],
   choices = {}
 const mode = useAI ? 'Qwen2.5 0.5B · llama.cpp' : 'Offline rules'
@@ -108,7 +112,8 @@ await ask('engineer', 'Choose an additional assertion for every generated API te
 })
 plan = design(story, choices)
 const spec = compileSpec(plan)
-await save('test-plan.json', plan)
+await save('test-plan.json', { source, ...plan })
+await save('requirement.txt', story.text + '\n')
 await save('claims.spec.ts', spec)
 await copyFile('core/claims.mjs', output + '/implementation.mjs')
 const quality = await connect('quality')
@@ -193,13 +198,15 @@ await ask('reporter', 'Choose what the reviewer should inspect first based on th
   negativeControl: proof.id,
 })
 const at = new Date().toISOString()
-const record = { plan, mode, at, verdict, trace, results, error }
+const record = { source, plan, mode, at, verdict, trace, results, error }
 await save('run.json', record)
 await save('report.html', reportHTML(record))
 const lines = [
   '## ' + story.id + ' · ' + verdict,
   '',
   mode + ' · ' + passed + '/' + (plan.rows.length + 1) + ' generated checks passed.',
+  '',
+  'Requirement source — ' + source + '. See `requirement.txt` in the artifacts.',
   '',
   'Recommended review — ' + choices.reporter + '.',
   '',
@@ -220,6 +227,7 @@ await save('report.md', lines.join('\n'))
 if (process.env.GITHUB_STEP_SUMMARY)
   await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n')
 const receipt = {
+  source,
   id: story.id,
   mode,
   at,

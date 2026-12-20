@@ -2,7 +2,7 @@
 
 ## Inputs and limits
 
-The [workflow](../../.github/workflows/covertrace.yml) runs the default review requirement on pushes to main and accepts a sample selection on manual runs. The optional requirement field replaces the sample. Keep the requirement to one of these three English patterns.
+The [workflow](../../.github/workflows/covertrace.yml) reads [the committed feature brief](../requirements/feature.txt) on pushes to main affecting CoverTrace. Change the single rule in that file alongside the implementation. This text file can change independently of the demo build. Each push tests the brief from its own revision. Pull requests run the baseline checks and validate the brief format. Manual runs use the selected sample, and a custom requirement takes precedence over the sample. Keep the requirement to one of these three English patterns.
 
 | Supported feature | Example | Mandatory examples |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ STORY=theft npm run orchestrate
 REQUIREMENT='Refer collision claims of ₹90000 or more for human review.' npm run orchestrate
 ```
 
-These commands use deterministic choices and run actual tests. For model decisions, run a llama.cpp server locally on 127.0.0.1 port 8091 with the alias `covertrace` and structured JSON output support. Then use `npm run orchestrate:ai`. On a clean Ubuntu x64 runner, `bash scripts/ci-model.sh` downloads and verifies the [Qwen weights](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) and [llama.cpp build](https://github.com/ggml-org/llama.cpp/releases/tag/b13538) and starts the server for this run. The model download is about 491 MB. No hosted model credentials are used.
+The first command uses the same versioned feature file as a push. These commands use deterministic choices and run actual tests. For model decisions, run a llama.cpp server locally on 127.0.0.1 port 8091 with the alias `covertrace` and structured JSON output support. Then use `npm run orchestrate:ai`. On a clean Ubuntu x64 runner, `bash scripts/ci-model.sh` downloads and verifies the [Qwen weights](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) and [llama.cpp build](https://github.com/ggml-org/llama.cpp/releases/tag/b13538) and starts the server for this run. The model download is about 491 MB. No hosted model credentials are used.
 
 ## How to inspect a decision
 
@@ -40,6 +40,7 @@ Open a run and inspect its summary, then download the `covertrace-orchestration-
 
 | File | Evidence |
 | --- | --- |
+| `requirement.txt` | The exact rule used by this run, with surrounding whitespace removed |
 | `test-plan.json` | Interpreted story, six concrete cases and selected assertion |
 | `claims.spec.ts` and `implementation.mjs` | Generated tests and the developer code under test |
 | `mutation-proof.json` | Seeded defect, expected value and actual outcome |

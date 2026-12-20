@@ -1,5 +1,7 @@
 # CoverTrace
 
+[![CoverTrace quality gate](https://github.com/Varunreddy1328/qa-demo-work/actions/workflows/covertrace.yml/badge.svg?branch=main)](https://github.com/Varunreddy1328/qa-demo-work/actions/workflows/covertrace.yml)
+
 **A claims API can return HTTP 200 and still underpay by ₹5,000. Would your tests catch it?**
 
 [Open the interactive lab](https://raw.githack.com/Varunreddy1328/qa-demo-work/main/covertrace/CoverTrace.html) · [Download the offline demo](https://github.com/Varunreddy1328/qa-demo-work/raw/refs/heads/main/covertrace/CoverTrace.html) · [Read the failure analysis](docs/investigation.md)
@@ -50,7 +52,7 @@ npm run test:e2e
 npx playwright show-report
 ```
 
-`npm run gate -- deductible` intentionally exits with code 1. The test suite itself asserts the exact failed IDs for each defect. Playwright starts an isolated server on port 4187 and retains traces and screenshots on failure.
+`npm run gate -- deductible` intentionally exits with code 1. The test suite itself asserts the exact failed IDs for each defect. Playwright starts an isolated server on port 4187 and retains traces and screenshots on failure. The [CI workflow](../.github/workflows/covertrace.yml) checks the build, runs the tests on Chromium, Firefox and mobile WebKit, and uploads reports for seven days. On a push to main it also compares the public demo with the committed HTML.
 
 ## Reproduce an API check
 

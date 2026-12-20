@@ -8,6 +8,26 @@ on:
 permissions:
   contents: read
 jobs:
+  public-demo:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'Varunreddy1328/qa-demo-work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the public demo matches the committed HTML
+        run: |
+          url="https://raw.githack.com/Varunreddy1328/qa-demo-work/main/covertrace/CoverTrace.html"
+          for attempt in 1 2 3 4; do
+            if curl --fail --silent --show-error --location --max-time 25 --write-out 'HTTP %{http_code} %{content_type} %{size_download} bytes\n' "$url" -o "$RUNNER_TEMP/demo.html" && cmp -s "$RUNNER_TEMP/demo.html" covertrace/CoverTrace.html; then
+              echo "Verified the public HTML against the repository."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Public copy is missing or stale."
+          exit 1
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -15,8 +35,8 @@ jobs:
       run:
         working-directory: covertrace
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
@@ -28,7 +48,7 @@ jobs:
       - run: npm run build && cmp dist/CoverTrace.html CoverTrace.html
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: covertrace-evidence

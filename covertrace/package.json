@@ -15,7 +15,9 @@
     "test:e2e": "playwright test",
     "gate": "node scripts/gate.mjs",
     "eval:live": "node scripts/evaluate.mjs",
-    "agents": "node mcp/agents.mjs"
+    "agents": "node mcp/agents.mjs",
+    "orchestrate": "node scripts/orchestrate.mjs",
+    "orchestrate:ai": "node scripts/orchestrate.mjs --model"
   },
   "devDependencies": {
     "@playwright/test": "1.61.1",

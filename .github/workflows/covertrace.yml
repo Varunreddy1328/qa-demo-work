@@ -5,6 +5,16 @@ on:
   pull_request:
     paths: ['covertrace/**', '.github/workflows/covertrace.yml']
   workflow_dispatch:
+    inputs:
+      story:
+        description: Synthetic feature
+        type: choice
+        default: review
+        options: [review, deductible, theft]
+      requirement:
+        description: Optional synthetic rule text only. Visible in reports.
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
@@ -28,6 +38,36 @@ jobs:
           done
           echo "::error::Public copy is missing or stale."
           exit 1
+  agents:
+    name: AI feature verification
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: covertrace
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Analyze story, design cases, generate and run Playwright, then report
+        env:
+          STORY: ${{ inputs.story || 'review' }}
+          REQUIREMENT: ${{ inputs.requirement }}
+        run: bash scripts/ci-model.sh
+      - name: Attach AI evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: covertrace-orchestration-${{ github.run_id }}
+          path: covertrace/reports/orchestration
+          if-no-files-found: warn
+          retention-days: 30
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15

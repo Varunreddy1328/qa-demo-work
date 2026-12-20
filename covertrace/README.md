@@ -2,20 +2,49 @@
 
 [![CoverTrace quality gate](https://github.com/Varunreddy1328/qa-demo-work/actions/workflows/covertrace.yml/badge.svg?branch=main)](https://github.com/Varunreddy1328/qa-demo-work/actions/workflows/covertrace.yml)
 
-**A claims API can return HTTP 200 and still underpay by ₹5,000. Would your tests catch it?**
+**What happens between a new requirement and a release decision?**
 
-[Open the interactive lab](https://raw.githack.com/Varunreddy1328/qa-demo-work/main/covertrace/CoverTrace.html) · [Download the offline demo](https://github.com/Varunreddy1328/qa-demo-work/raw/refs/heads/main/covertrace/CoverTrace.html) · [Read the failure analysis](docs/investigation.md)
+[Explore the AI workflow](https://raw.githack.com/Varunreddy1328/qa-demo-work/main/covertrace/CoverTrace.html) · [Inspect a successful AI run](https://github.com/Varunreddy1328/qa-demo-work/actions/runs/50614155061) · [Generated Playwright spec](docs/CT-104.spec.ts) · [Recorded evidence](docs/CT-104.json)
 
-CoverTrace is a quality engineering project by [Varunreddy Kesireddy](https://www.linkedin.com/in/varunreddy-kesireddy08/). It combines a small motor claims service, a repeatable test suite and a way to inspect the evidence behind a release decision. All policy language, claim amounts and defects are fictional.
+CoverTrace is a motor claims quality engineering project by [Varunreddy Kesireddy](https://www.linkedin.com/in/varunreddy-kesireddy08/). A small language model runs inside GitHub Actions. Five constrained agent roles work with two MCP servers, a test compiler and Playwright. The application, requirements and defects are fictional.
 
-## Try a release review
+## Try it in one minute
+
+1. Open **AI workflow**. The default view is a recorded CI run, with the seven generated test results and timings.
+2. Open **Requirements**. The model initially suggested the deductible clause. A validator checked the intended rule against the policy text and retained the review threshold instead.
+3. Inspect **Test cases** and **Playwright**. Compare the developer's [claims engine](core/claims.mjs) with the generated API and UI assertions.
+4. Choose **Try a defect**. A ₹1 change causes an estimate at the exact point a human should review the claim. Inspect expected and actual decisions. **Save report** exports a standalone HTML record.
+5. Change the requirement to ₹90,000 and run a preview. The code still uses ₹1,00,000. This is a requirement gap even when the endpoint returns 200.
+
+[Download the offline demo](https://github.com/Varunreddy1328/qa-demo-work/raw/refs/heads/main/covertrace/CoverTrace.html) or [read the failure analysis](docs/investigation.md). The preview host may ask for confirmation.
+
+## Run a real AI pipeline
+
+A push that changes this project on main triggers [CoverTrace quality gate](https://github.com/Varunreddy1328/qa-demo-work/actions/workflows/covertrace.yml). Users with repository write access can also choose **Run workflow** on main, select a sample and optionally enter one synthetic requirement. Fork the project to run it under your own account. Never enter employer or customer information in a public workflow.
+
+The public browser view replays a recorded run and can compile and test edited rules in memory. **Run preview** does not call a model, write to a database or launch GitHub Actions. **Run in GitHub** opens instructions for the actual workflow. [The operator guide](docs/orchestration.md) explains the accepted grammar, tools, model and evidence.
+
+| Handoff | Model decision | Enforced by code |
+| --- | --- | --- |
+| Analyst | Identify a relevant policy clause | Parse one supported rule and reconcile it with policy MCP evidence |
+| Scenario designer | Select an exception to probe | Include required boundary and precedence scenarios |
+| Case author | Select an extra loss partition | Generate six concrete inputs and independent expected results |
+| Automation engineer | Select an additional audit assertion | Compile typed code from an allowlist and type-check it |
+| Execution | No model judgment | Run the regression gate and actual API, database and browser tests |
+| Reporter | Prioritize a follow-up | Read test outcomes, compute the verdict and attach evidence even on test failure |
+
+The model is Qwen2.5-0.5B-Instruct running locally on a GitHub runner through llama.cpp. It chooses structured parameters. The compiler owns the executable template. The release status comes from recorded test results. [View the model decisions](web/receipt.mjs) for a successful example and [the earlier failed run](https://github.com/Varunreddy1328/qa-demo-work/actions/runs/50613853036) that prompted a selector fix.
+
+## Explore the regression lab
+
+Select **Test lab** before following these examples.
 
 1. Choose **Inject fault → Double deductible**. The engine now subtracts ₹10,000 from a ₹48,000 loss. The inspector compares the ₹38,000 estimate with the ₹43,000 reference.
 2. Select **Review threshold drift**. At exactly ₹1,00,000 the service produces an estimate where a human should review the claim. Two distinct tests catch the same cause.
 3. Choose **Wrong policy citation** and open **Agents & MCP**. An agent can choose the right tool while citing a nonexistent rule. Inspect the evidence check and call `inspect_failure` with a failed case ID.
 4. Reset the suite and download the JSON report. Open **Source code** to compare the implementation with its tests.
 
-The public demo is a self-contained HTML build. The preview host may ask you to confirm the destination. You can also download the file and open it directly. No account, API key or live customer data is required.
+The public lab requires no account or API key.
 
 ## What runs where
 
@@ -27,7 +56,7 @@ The public demo is a self-contained HTML build. The preview host may ask you to 
 | Agent evaluation | [Reference cases and scoring](core/agents.mjs) | Tool selection, routing, exact supporting clause and response shape |
 | Agent tools | [Two MCP servers](mcp/server.mjs) and [client agents](mcp/agents.mjs) | Tool discovery, assessment, evidence lookup and failed-case investigation |
 
-The dashboard runs the real policy and tool handlers in memory. Its pass rate covers the 18 browser checks only. SQLite persistence and HTTP require the local service. MCP process communication runs locally. The default agents are deterministic. A separate optional run evaluates a model against six reference cases.
+The dashboard runs the real policy and tool handlers in memory. Its pass rate covers the 18 browser checks only. SQLite persistence and HTTP require the local service. MCP process communication runs locally. The standalone agent explorer is deterministic. The GitHub Actions orchestration job runs five live model calls. An independent optional rubric can also evaluate a provider model against six reference cases.
 
 ## Run locally
 

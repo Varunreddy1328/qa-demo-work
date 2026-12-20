@@ -59,7 +59,10 @@ test('API response agrees with audit resource', async ({ request }) => {
   })
 })
 test('source viewer exposes test files', async ({ page }) => {
-  await page.getByRole('link', { name: 'Source code' }).click()
+  await page
+    .getByRole('navigation', { name: 'Workspace' })
+    .getByRole('link', { name: 'Source code' })
+    .click()
   await page.getByRole('button', { name: 'qa/claims.spec.ts' }).click()
   await expect(page.locator('pre')).toContainText('class ReleaseLab')
 })
@@ -75,4 +78,19 @@ test('dashboard has no serious or critical axe findings', async ({ page }) => {
       .map((v) => [v.id, v.nodes.map((n) => n.target)])
   })
   expect(violations).toEqual([])
+})
+
+test('standalone demo works offline and exposes agent failure evidence', async ({ page }, testInfo) => {
+  await page.goto('/CoverTrace.html')
+  await expect(page.getByText('Release ready', { exact: true })).toBeVisible()
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  expect(overflow).toBeLessThanOrEqual(1)
+  await testInfo.attach('dashboard', { body: await page.screenshot(), contentType: 'image/png' })
+  await page.context().setOffline(true)
+  await new ReleaseLab(page).inject('Wrong policy citation')
+  const panel = page.getByRole('region', { name: 'Test inspector' })
+  await expect(panel.getByText('M-99', { exact: true })).toBeVisible()
+  await panel.getByRole('button', { name: 'Code', exact: true }).click()
+  await panel.getByRole('link', { name: 'View full source' }).click()
+  await expect(page.locator('pre')).toContainText('function grade(')
 })
